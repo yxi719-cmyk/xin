@@ -71,7 +71,18 @@
 
     .panel { background: rgba(255,253,250,.91); border: 1px solid rgba(255,255,255,.8); border-radius: 22px; box-shadow: 0 12px 36px rgba(32, 63, 54, .07); }
     .filters { padding: 18px; margin-top: 18px; }
-    .filter-grid { display: grid; grid-template-columns: minmax(220px, 1.4fr) repeat(4, minmax(140px, .7fr)); gap: 12px; }
+    .filter-head { display: grid; grid-template-columns: minmax(260px, 1fr) auto; gap: 12px; align-items: end; }
+    .filter-head-actions { display: flex; gap: 8px; align-items: end; }
+    .sort-field { min-width: 190px; }
+    .active-filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+    .active-filter { min-width: 0; padding: 9px 10px 10px; background: #f6f8f6; border: 1px solid #e4ebe7; border-radius: 13px; }
+    .active-filter-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; margin-bottom: 5px; color: var(--muted); font-size: 12px; }
+    .remove-filter { width: 22px; height: 22px; padding: 0; border: 0; color: #7b8983; background: transparent; border-radius: 50%; cursor: pointer; font-size: 17px; line-height: 1; }
+    .remove-filter:hover { color: var(--danger); background: #fff; }
+    .active-filter .control { min-height: 38px; padding: 0 9px; border-radius: 9px; }
+    .applied-filter-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .filter-chip { min-height: 30px; padding: 0 10px; color: #245f50; background: #e6f1ec; border: 1px solid #cfe2d9; border-radius: 999px; cursor: pointer; font-size: 12px; }
+    .filter-empty { margin-top: 11px; color: var(--muted); font-size: 13px; }
     .field label { display: block; margin: 0 0 6px 2px; color: var(--muted); font-size: 12px; }
     .control { width: 100%; min-height: 44px; padding: 0 13px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; outline: none; }
     .control:focus { border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(45,123,104,.12); }
@@ -87,13 +98,29 @@
     .legend { display: flex; flex-wrap: wrap; gap: 8px 15px; margin: 16px 2px 10px; color: var(--muted); font-size: 12px; }
     .dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; }
 
-    .table-wrap { margin-top: 12px; overflow: auto; max-height: 64vh; }
-    table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 1040px; }
+    .display-controls { display: flex; align-items: center; gap: 8px; margin: 13px 0 8px; }
+    .display-controls .btn:not(.primary) { background: rgba(255,253,250,.92); }
+    .display-controls .btn.primary { color: #fff; background: var(--brand); }
+    .display-controls .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+    .control-count { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; margin-left: 4px; padding: 0 6px; color: #fff; background: var(--brand); border-radius: 999px; font-size: 11px; }
+    .table-wrap { margin-top: 8px; overflow: auto; max-height: 66vh; }
+    table { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; }
     th { position: sticky; top: 0; z-index: 3; padding: 13px 12px; color: #5b6d66; background: #f5f7f5; border-bottom: 1px solid var(--line); font-size: 12px; text-align: left; white-space: nowrap; }
     td { padding: 14px 12px; border-bottom: 1px solid #e8ece9; vertical-align: middle; font-size: 14px; }
     tbody tr { cursor: pointer; transition: background .15s ease; }
     tbody tr:hover { background: #f2f7f4; }
-    .project-cell { min-width: 190px; }
+    .select-cell { position: sticky; left: 0; z-index: 2; width: 44px; min-width: 44px; padding-left: 14px; padding-right: 7px; background: var(--paper); text-align: center; }
+    th.select-cell { z-index: 6; background: #f5f7f5; }
+    .compare-check { width: 18px; height: 18px; accent-color: var(--brand); cursor: pointer; }
+    .project-cell { position: sticky; left: 44px; z-index: 2; min-width: 210px; max-width: 250px; background: var(--paper); box-shadow: 8px 0 12px -12px rgba(25,54,46,.45); }
+    th.project-cell { z-index: 6; background: #f5f7f5; }
+    tbody tr:nth-child(even) td, tbody tr:nth-child(even) .select-cell, tbody tr:nth-child(even) .project-cell { background: #fbfcfb; }
+    tbody tr:hover td, tbody tr:hover .select-cell, tbody tr:hover .project-cell { background: #f2f7f4; }
+    .project-sub { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; color: var(--muted); font-size: 11px; }
+    .project-sub span { padding: 2px 6px; background: #edf3f0; border-radius: 999px; }
+    th[data-column], td[data-column] { min-width: 142px; max-width: 260px; }
+    th[data-column="fit"], td[data-column="fit"], th[data-column="ticket"], td[data-column="ticket"], th[data-column="map"], td[data-column="map"] { min-width: 104px; }
+    th[data-column="reason"], td[data-column="reason"] { min-width: 260px; white-space: normal; line-height: 1.55; }
     .project-name { display: flex; align-items: center; gap: 8px; font-weight: 720; }
     .alias { margin-top: 4px; color: var(--muted); font-size: 12px; }
     .star { border: 0; padding: 2px; color: #a9b4af; background: none; cursor: pointer; font-size: 21px; line-height: 1; }
@@ -108,6 +135,25 @@
     .money { font-weight: 700; }
     .link-btn { padding: 6px 9px; border: 1px solid var(--line); border-radius: 9px; color: var(--brand); background: white; text-decoration: none; font-size: 12px; }
     .empty { padding: 72px 20px; text-align: center; color: var(--muted); }
+
+    .column-dialog { width: min(520px, calc(100% - 28px)); }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .preset-row .btn.active { color: #fff; background: var(--brand); border-color: var(--brand); }
+    .column-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .column-option { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; background: #f6f8f6; border: 1px solid transparent; border-radius: 12px; cursor: pointer; }
+    .column-option:has(input:checked) { background: #e8f3ee; border-color: #c8dfd5; }
+    .column-option input { width: 17px; height: 17px; accent-color: var(--brand); }
+    .fixed-option { opacity: .72; cursor: default; }
+    .dialog-footer { position: sticky; bottom: 0; display: flex; justify-content: space-between; gap: 10px; margin: 20px -24px -30px; padding: 14px 24px calc(14px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
+
+    .compare-dialog { width: min(1100px, calc(100% - 28px)); }
+    .compare-scroll { overflow: auto; border: 1px solid var(--line); border-radius: 14px; }
+    .compare-table { min-width: 100%; table-layout: fixed; }
+    .compare-table th:first-child, .compare-table td:first-child { position: sticky; left: 0; z-index: 2; min-width: 110px; background: #f5f7f5; font-weight: 700; }
+    .compare-table th:not(:first-child), .compare-table td:not(:first-child) { width: 190px; min-width: 190px; }
+    .compare-table th { color: var(--ink); font-size: 14px; }
+    .compare-table td { line-height: 1.55; vertical-align: top; }
+    .compare-hint { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
 
     .cards { display: none; gap: 12px; margin-top: 12px; }
     .card { position: relative; padding: 17px; background: var(--paper); border: 1px solid rgba(219,227,222,.9); border-radius: 17px; box-shadow: 0 8px 28px rgba(32,63,54,.06); cursor: pointer; }
@@ -152,7 +198,7 @@
     .footnote { margin: 18px 4px 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
 
     @media (max-width: 980px) {
-      .filter-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+      .filter-head { grid-template-columns: minmax(240px, 1fr) auto; }
       .stats { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 760px) {
@@ -165,13 +211,28 @@
       .stat { padding: 14px; border-radius: 14px; }
       .stat b { font-size: 22px; }
       .filters { padding: 14px; border-radius: 17px; }
-      .filter-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
-      .field.search { grid-column: 1 / -1; }
+      .filter-head { grid-template-columns: 1fr; gap: 9px; }
+      .filter-head-actions { width: 100%; }
+      .sort-field { min-width: 0; flex: 1; }
+      .filter-head-actions > .btn { flex: 0 0 auto; }
+      .active-filter-grid { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 3px; scroll-snap-type: x proximity; scrollbar-width: none; }
+      .active-filter-grid::-webkit-scrollbar { display: none; }
+      .active-filter { flex: 0 0 158px; scroll-snap-align: start; }
       .toolbar { align-items: flex-start; flex-direction: column; }
       .actions { width: 100%; }
       .actions .btn, .file-btn { flex: 1; text-align: center; }
-      .table-wrap { display: none; }
-      .cards { display: grid; }
+      .table-wrap { display: block; max-height: 68vh; border-radius: 16px; }
+      .cards { display: none; }
+      th { padding: 11px 10px; }
+      td { padding: 12px 10px; font-size: 13px; }
+      .project-cell { min-width: 178px; max-width: 205px; }
+      .project-name { align-items: flex-start; }
+      .project-name .star { margin-top: -2px; }
+      .display-controls { position: sticky; top: 0; z-index: 8; padding: 8px 0; margin: 5px 0 0; background: rgba(239,243,240,.94); backdrop-filter: blur(10px); }
+      .display-controls .btn { flex: 1; padding: 0 9px; font-size: 13px; }
+      .column-list { grid-template-columns: 1fr; }
+      .dialog-footer { margin: 18px -17px calc(-24px - env(safe-area-inset-bottom)); padding-left: 17px; padding-right: 17px; }
+      .compare-dialog { width: 100%; max-width: none; }
       .legend { margin-top: 13px; }
       dialog { width: 100%; max-width: none; max-height: 92vh; margin: auto 0 0; border-radius: 24px 24px 0 0; }
       .dialog-head { padding: 18px 17px 15px; }
@@ -185,8 +246,8 @@
       .add-link .btn { grid-column: 1 / -1; }
     }
     @media (max-width: 410px) {
-      .filter-grid { grid-template-columns: 1fr; }
-      .field.search { grid-column: auto; }
+      .filter-head-actions { align-items: stretch; }
+      .filter-head-actions .btn { padding: 0 11px; }
       .detail-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -211,13 +272,15 @@
     </section>
 
     <section class="panel filters">
-      <div class="filter-grid">
+      <div class="filter-head">
         <div class="field search"><label for="searchInput">搜索楼盘或推广名</label><input class="control" id="searchInput" placeholder="例如：金地、龙湖、玖峯汇"></div>
-        <div class="field"><label for="areaFilter">板块</label><select class="control" id="areaFilter"><option value="">全部板块</option></select></div>
-        <div class="field"><label for="ticketFilter">房票</label><select class="control" id="ticketFilter"><option value="">全部</option><option>可用</option><option>不可用</option></select></div>
-        <div class="field"><label for="fitFilter">当前判断</label><select class="control" id="fitFilter"><option value="">全部判断</option><option>重点</option><option>备选</option><option>预算边缘</option><option>待核实</option><option>不匹配观察</option></select></div>
-        <div class="field"><label for="sortSelect">排序</label><select class="control" id="sortSelect"><option value="priority">匹配度优先</option><option value="priceAsc">参考总价从低到高</option><option value="areaAsc">面积从小到大</option><option value="name">楼盘名称</option></select></div>
+        <div class="filter-head-actions">
+          <div class="field sort-field"><label for="sortSelect">排序</label><select class="control" id="sortSelect"><option value="priority">匹配度优先</option><option value="priceAsc">参考总价从低到高</option><option value="areaAsc">面积从小到大</option><option value="name">楼盘名称</option></select></div>
+          <button class="btn" id="addFilterButton">＋添加筛选 <span class="control-count" id="activeFilterCount">3</span></button>
+        </div>
       </div>
+      <div class="active-filter-grid" id="activeFilterGrid"></div>
+      <div class="applied-filter-chips" id="appliedFilterChips" aria-label="已生效的筛选条件"></div>
       <div class="toolbar">
         <div class="result-copy" id="resultCopy">正在整理候选…</div>
         <div class="actions">
@@ -236,9 +299,15 @@
       <span>点击任意楼盘可记录备注、评分、视频和地图链接</span>
     </div>
 
+    <div class="display-controls" aria-label="表格显示设置">
+      <button class="btn" id="columnButton">展示列 <span class="control-count" id="columnCount">4</span></button>
+      <button class="btn primary" id="compareButton" disabled>对比已选 <span class="control-count" id="compareCount">0</span></button>
+      <button class="btn ghost" id="clearCompare" hidden>清空</button>
+    </div>
+
     <section class="panel table-wrap">
       <table>
-        <thead><tr><th>楼盘</th><th>板块</th><th>类型</th><th>面积</th><th>参考总价</th><th>当前判断</th><th>交付/房龄</th><th>房票</th><th>资料</th></tr></thead>
+        <thead><tr id="tableHead"></tr></thead>
         <tbody id="tableBody"></tbody>
       </table>
       <div class="empty" id="tableEmpty" hidden>没有符合当前条件的楼盘</div>
@@ -247,6 +316,46 @@
 
     <p class="footnote">说明：截图中的项目仅证明它们出现在你提供的人才房票房源表中，不代表目前仍有符合面积、预算的可售房源。公开价格均为初筛线索，最终以具体楼栋、楼层、房号、车位、税费和合同为准。个人备注保存在当前浏览器，换手机或电脑前请先“导出备份”。</p>
   </main>
+
+  <dialog id="columnDialog" class="column-dialog">
+    <div class="dialog-head">
+      <div><h2>选择展示列</h2><div class="dialog-sub">楼盘名称固定展示，隐藏的字段仍可参与筛选</div></div>
+      <button class="close" id="closeColumns" aria-label="关闭展示列设置">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="preset-row" id="presetRow"></div>
+      <div class="column-list" id="columnList"></div>
+      <div class="dialog-footer">
+        <button class="btn ghost" id="resetColumns">恢复默认</button>
+        <button class="btn primary" id="applyColumns">完成</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="filterDialog" class="column-dialog">
+    <div class="dialog-head">
+      <div><h2>添加筛选</h2><div class="dialog-sub">只把常用条件放在页面上，隐藏字段仍然可以筛选</div></div>
+      <button class="close" id="closeFilters" aria-label="关闭添加筛选">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="column-list" id="filterList"></div>
+      <div class="dialog-footer">
+        <button class="btn ghost" id="resetFilterFields">恢复默认</button>
+        <button class="btn primary" id="applyFilters">完成</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="compareDialog" class="compare-dialog">
+    <div class="dialog-head">
+      <div><h2>楼盘对比</h2><div class="dialog-sub" id="compareSub">横向滑动查看不同楼盘</div></div>
+      <button class="close" id="closeCompare" aria-label="关闭楼盘对比">×</button>
+    </div>
+    <div class="dialog-body">
+      <p class="compare-hint">左侧维度固定，可同时比较 2–4 个楼盘。</p>
+      <div class="compare-scroll"><table class="compare-table" id="compareTable"></table></div>
+    </div>
+  </dialog>
 
   <dialog id="detailDialog">
     <div class="dialog-head">
@@ -351,13 +460,22 @@
 
     const priority = {"重点":0,"备选":1,"预算边缘":2,"待核实":3,"不匹配观察":4};
     const storageKey = "xiangcheng-homebook-v1";
+    const columnsKey = "xiangcheng-homebook-columns-v1";
+    const filtersKey = "xiangcheng-homebook-filter-fields-v1";
+    const filterValuesKey = "xiangcheng-homebook-filter-values-v1";
+    const defaultColumns = ["size","price","fit"];
+    const defaultFilterKeys = ["size","price","fit"];
     let personal = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    let visibleColumns = JSON.parse(localStorage.getItem(columnsKey) || "null") || [...defaultColumns];
+    let activeFilterKeys = JSON.parse(localStorage.getItem(filtersKey) || "null") || [...defaultFilterKeys];
+    let filterValues = JSON.parse(localStorage.getItem(filterValuesKey) || "{}");
+    let selectedIds = new Set();
     let activeId = null;
 
     const $ = s => document.querySelector(s);
     const els = {
-      search: $("#searchInput"), area: $("#areaFilter"), ticket: $("#ticketFilter"), fit: $("#fitFilter"), sort: $("#sortSelect"),
-      tbody: $("#tableBody"), cards: $("#cards"), result: $("#resultCopy"), empty: $("#tableEmpty"), dialog: $("#detailDialog")
+      search: $("#searchInput"), sort: $("#sortSelect"),
+      tbody: $("#tableBody"), thead: $("#tableHead"), cards: $("#cards"), result: $("#resultCopy"), empty: $("#tableEmpty"), dialog: $("#detailDialog")
     };
 
     const fitClass = fit => fit === "重点" ? "focus" : fit === "备选" ? "backup" : fit === "预算边缘" ? "edge" : "verify";
@@ -367,17 +485,96 @@
     const esc = v => String(v ?? "").replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
     const mapUrl = r => `https://uri.amap.com/search?keyword=${encodeURIComponent("苏州相城区 " + (r.alias || r.name))}`;
     const searchUrl = r => `https://www.baidu.com/s?wd=${encodeURIComponent("苏州 相城区 " + (r.alias || r.name) + " 房价 户型")}`;
+    const columnDefs = [
+      {key:"area",label:"板块",cell:r=>esc(r.area)},
+      {key:"type",label:"类型",cell:r=>esc(r.type)},
+      {key:"size",label:"面积",cell:r=>esc(r.size)},
+      {key:"price",label:"参考总价",className:"money",cell:r=>esc(r.price)},
+      {key:"fit",label:"当前判断",cell:r=>`<span class="tag ${fitClass(getFit(r))}">${esc(getFit(r))}</span>`},
+      {key:"delivery",label:"交付 / 房龄",cell:r=>esc(r.delivery)},
+      {key:"ticket",label:"房票",cell:r=>`<span class="tag ${r.ticket === "可用" ? "ticket" : "verify"}">${esc(r.ticket)}</span>`},
+      {key:"reason",label:"适配理由",cell:r=>esc(r.reason)},
+      {key:"map",label:"地图",cell:r=>`<a class="link-btn" href="${mapUrl(r)}" target="_blank" rel="noopener" data-external>地图</a>`}
+    ];
+    const columnPresets = {
+      compact: {label:"精简模式",columns:["size","price","fit"]},
+      core: {label:"核心选房",columns:["type","size","price","fit","delivery"]},
+      full: {label:"全部信息",columns:columnDefs.map(x=>x.key)}
+    };
+    const sizeMax = r => Math.max(r.areaMin || 0, ...((r.size.match(/\d+(?:\.\d+)?/g) || []).map(Number)));
+    const filterDefs = [
+      {key:"size",label:"面积",placeholder:"不限面积",options:[["120","有120㎡以上"],["130","有130㎡以上"],["140","有140㎡以上"],["150","有150㎡以上"]],matches:(r,v)=>sizeMax(r)>=Number(v)},
+      {key:"price",label:"参考总价",placeholder:"不限总价",options:[["300","最低总价≤300万"],["350","最低总价≤350万"],["400","最低总价≤400万"],["450","最低总价≤450万"]],matches:(r,v)=>(r.priceMin??9999)<=Number(v)},
+      {key:"fit",label:"当前判断",placeholder:"全部判断",options:[["重点","重点"],["备选","备选"],["预算边缘","预算边缘"],["待核实","待核实"],["不匹配观察","不匹配观察"]],matches:(r,v)=>getFit(r)===v},
+      {key:"area",label:"板块",placeholder:"全部板块",options:()=>[...new Set(records.map(r=>r.area))].sort((a,b)=>a.localeCompare(b,"zh")).map(x=>[x,x]),matches:(r,v)=>r.area===v},
+      {key:"type",label:"住宅类型",placeholder:"全部类型",options:[["新房","新房"],["次新","次新"],["二手","二手"],["第四代","第四代住宅"],["洋房","洋房"]],matches:(r,v)=>v==="新房" ? r.type.includes("新房")&&!r.type.includes("次新") : r.type.includes(v)},
+      {key:"delivery",label:"交付 / 房龄",placeholder:"不限交付",options:[["ready","现房 / 已交付"],["pending","待交付"],["recent","2021年及以后"]],matches:(r,v)=>{
+        const years=(r.delivery.match(/20\d{2}/g)||[]).map(Number);
+        if(v==="pending") return /待|预计/.test(r.delivery);
+        if(v==="recent") return years.some(y=>y>=2021);
+        return /现房|次新|二手/.test(r.delivery)||(years.length>0&&!/待|预计/.test(r.delivery));
+      }},
+      {key:"ticket",label:"房票",placeholder:"全部房票",options:[["可用","可用"],["不可用","不可用"]],matches:(r,v)=>r.ticket===v}
+    ];
 
-    function initAreas() {
-      const areas = [...new Set(records.map(r => r.area))].sort((a,b)=>a.localeCompare(b,"zh"));
-      areas.forEach(a => els.area.insertAdjacentHTML("beforeend", `<option>${esc(a)}</option>`));
+    const getFilterDef = key => filterDefs.find(x=>x.key===key);
+    const getFilterOptions = def => typeof def.options === "function" ? def.options() : def.options;
+    const selectedFilterLabel = (def,value) => (getFilterOptions(def).find(([v])=>v===value)||[])[1] || value;
+    const optionMarkup = def => `<option value="">${esc(def.placeholder)}</option>${getFilterOptions(def).map(([value,label])=>`<option value="${esc(value)}" ${filterValues[def.key]===value?"selected":""}>${esc(label)}</option>`).join("")}`;
+
+    function saveFilterState() {
+      localStorage.setItem(filtersKey, JSON.stringify(activeFilterKeys));
+      localStorage.setItem(filterValuesKey, JSON.stringify(filterValues));
+    }
+
+    function renderActiveFilters() {
+      const container = $("#activeFilterGrid");
+      const activeDefs = filterDefs.filter(def=>activeFilterKeys.includes(def.key));
+      container.innerHTML = activeDefs.length ? activeDefs.map(def=>`<div class="active-filter"><div class="active-filter-head"><span>${esc(def.label)}</span><button class="remove-filter" data-remove-filter="${def.key}" aria-label="移除${esc(def.label)}筛选">×</button></div><select class="control" data-filter-input="${def.key}">${optionMarkup(def)}</select></div>`).join("") : `<div class="filter-empty">暂未添加筛选条件，可通过“添加筛选”选择。</div>`;
+      $("#activeFilterCount").textContent = activeDefs.length;
+      container.querySelectorAll("[data-filter-input]").forEach(input=>input.addEventListener("change",()=>{
+        filterValues[input.dataset.filterInput]=input.value;
+        saveFilterState(); renderAppliedFilterChips(); render();
+      }));
+      container.querySelectorAll("[data-remove-filter]").forEach(btn=>btn.addEventListener("click",()=>{
+        const key=btn.dataset.removeFilter;
+        activeFilterKeys=activeFilterKeys.filter(x=>x!==key); delete filterValues[key];
+        saveFilterState(); renderActiveFilters(); renderFilterPicker(); renderAppliedFilterChips(); render();
+      }));
+    }
+
+    function renderAppliedFilterChips() {
+      const chips = activeFilterKeys.map(getFilterDef).filter(Boolean).filter(def=>filterValues[def.key]);
+      $("#appliedFilterChips").innerHTML = chips.map(def=>`<button class="filter-chip" data-clear-filter="${def.key}" title="清除这个条件">${esc(def.label)}：${esc(selectedFilterLabel(def,filterValues[def.key]))} ×</button>`).join("");
+      $("#appliedFilterChips").hidden = chips.length===0;
+      document.querySelectorAll("[data-clear-filter]").forEach(btn=>btn.addEventListener("click",()=>{
+        filterValues[btn.dataset.clearFilter]=""; saveFilterState(); renderActiveFilters(); renderAppliedFilterChips(); render();
+      }));
+    }
+
+    function setActiveFilters(keys) {
+      const previous = new Set(activeFilterKeys);
+      activeFilterKeys = filterDefs.map(x=>x.key).filter(key=>keys.includes(key));
+      previous.forEach(key=>{ if(!activeFilterKeys.includes(key)) delete filterValues[key]; });
+      saveFilterState(); renderFilterPicker(); renderActiveFilters(); renderAppliedFilterChips(); render();
+    }
+
+    function renderFilterPicker() {
+      $("#filterList").innerHTML = filterDefs.map(def=>`<label class="column-option"><input type="checkbox" value="${def.key}" ${activeFilterKeys.includes(def.key)?"checked":""}><span>${esc(def.label)}</span></label>`).join("");
+      $("#filterList").querySelectorAll("input").forEach(input=>input.addEventListener("change",()=>{
+        const chosen=[...$("#filterList").querySelectorAll("input:checked")].map(x=>x.value);
+        setActiveFilters(chosen);
+      }));
     }
 
     function filteredRecords() {
       const q = els.search.value.trim().toLowerCase();
       let list = records.filter(r => {
         const haystack = `${r.name} ${r.alias} ${r.area} ${r.type}`.toLowerCase();
-        return (!q || haystack.includes(q)) && (!els.area.value || r.area === els.area.value) && (!els.ticket.value || r.ticket === els.ticket.value) && (!els.fit.value || getFit(r) === els.fit.value);
+        return (!q || haystack.includes(q)) && activeFilterKeys.every(key=>{
+          const def=getFilterDef(key), value=filterValues[key];
+          return !def || !value || def.matches(r,value);
+        });
       });
       if (els.sort.value === "priceAsc") list.sort((a,b)=>(a.priceMin ?? 9999)-(b.priceMin ?? 9999));
       else if (els.sort.value === "areaAsc") list.sort((a,b)=>(a.areaMin ?? 9999)-(b.areaMin ?? 9999));
@@ -393,28 +590,35 @@
 
     function render() {
       const list = filteredRecords();
+      const activeColumns = columnDefs.filter(c=>visibleColumns.includes(c.key));
       els.result.textContent = `显示 ${list.length} 个候选，共 ${records.length} 个；其中可用房票 ${records.filter(r=>r.ticket === "可用").length} 个`;
       els.empty.hidden = list.length > 0;
+      els.thead.innerHTML = `<th class="select-cell">选</th><th class="project-cell">楼盘</th>${activeColumns.map(c=>`<th data-column="${c.key}">${esc(c.label)}</th>`).join("")}`;
       els.tbody.innerHTML = list.map(r => `<tr data-id="${r.id}">
-        <td class="project-cell"><div class="project-name">${starButton(r)}<span>${esc(r.name)}</span></div>${r.alias ? `<div class="alias">推广名：${esc(r.alias)}</div>` : ""}</td>
-        <td>${esc(r.area)}</td><td>${esc(r.type)}</td><td>${esc(r.size)}</td><td class="money">${esc(r.price)}</td>
-        <td><span class="tag ${fitClass(getFit(r))}">${esc(getFit(r))}</span></td><td>${esc(r.delivery)}</td><td><span class="tag ${r.ticket === "可用" ? "ticket" : "verify"}">${esc(r.ticket)}</span></td>
-        <td><a class="link-btn" href="${mapUrl(r)}" target="_blank" rel="noopener" data-external>地图</a></td>
+        <td class="select-cell"><input class="compare-check" type="checkbox" data-compare-select="${r.id}" ${selectedIds.has(r.id) ? "checked" : ""} aria-label="选择${esc(r.name)}进行对比"></td>
+        <td class="project-cell"><div class="project-name">${starButton(r)}<span>${esc(r.name)}</span></div>${r.alias ? `<div class="alias">${esc(r.alias)}</div>` : ""}<div class="project-sub"><span>${esc(r.area)}</span><span>房票${esc(r.ticket)}</span></div></td>
+        ${activeColumns.map(c=>`<td data-column="${c.key}" class="${c.className||""}">${c.cell(r)}</td>`).join("")}
       </tr>`).join("");
-      els.cards.innerHTML = list.map(r => `<article class="card" data-id="${r.id}">
-        <div class="card-head"><div><h3 class="card-title">${esc(r.name)}</h3><p class="card-meta">${esc(r.alias || r.area)}</p></div>${starButton(r)}</div>
-        <div class="card-tags"><span class="tag ${fitClass(getFit(r))}">${esc(getFit(r))}</span><span class="tag ticket">${esc(r.area)}</span><span class="tag ${r.ticket === "可用" ? "ticket" : "verify"}">房票${esc(r.ticket)}</span></div>
-        <div class="card-grid"><div><span>面积</span><b>${esc(r.size)}</b></div><div><span>参考总价</span><b>${esc(r.price)}</b></div><div><span>类型</span><b>${esc(r.type)}</b></div><div><span>交付 / 房龄</span><b>${esc(r.delivery)}</b></div></div>
-        <div class="card-foot"><span class="muted">点击查看并记录</span><a class="link-btn" href="${mapUrl(r)}" target="_blank" rel="noopener" data-external>打开地图</a></div>
-      </article>`).join("");
+      els.cards.innerHTML = "";
       bindRows();
+      updateDisplayControls();
       updateStats();
     }
 
     function bindRows() {
       document.querySelectorAll("[data-id]").forEach(el => el.addEventListener("click", e => {
-        if (e.target.closest("[data-star]") || e.target.closest("[data-external]")) return;
+        if (e.target.closest("[data-star]") || e.target.closest("[data-external]") || e.target.closest("[data-compare-select]")) return;
         openDetail(el.dataset.id);
+      }));
+      document.querySelectorAll("[data-compare-select]").forEach(input => input.addEventListener("change", e => {
+        const id = input.dataset.compareSelect;
+        if (input.checked && selectedIds.size >= 4) {
+          input.checked = false;
+          alert("最多同时对比 4 个楼盘");
+          return;
+        }
+        input.checked ? selectedIds.add(id) : selectedIds.delete(id);
+        updateDisplayControls();
       }));
       document.querySelectorAll("[data-star]").forEach(btn => btn.addEventListener("click", e => {
         e.stopPropagation();
@@ -422,6 +626,49 @@
         personal[id] = {...getP(id), favorite: !getP(id).favorite};
         save(); render();
       }));
+    }
+
+    function updateDisplayControls() {
+      $("#columnCount").textContent = visibleColumns.length + 1;
+      $("#compareCount").textContent = selectedIds.size;
+      $("#compareButton").disabled = selectedIds.size < 2;
+      $("#clearCompare").hidden = selectedIds.size === 0;
+    }
+
+    function sameColumns(a,b) {
+      return a.length === b.length && a.every((x,i)=>x===b[i]);
+    }
+
+    function setVisibleColumns(columns) {
+      visibleColumns = columnDefs.map(x=>x.key).filter(key=>columns.includes(key));
+      localStorage.setItem(columnsKey, JSON.stringify(visibleColumns));
+      renderColumnPicker();
+      render();
+    }
+
+    function renderColumnPicker() {
+      $("#presetRow").innerHTML = Object.entries(columnPresets).map(([key,preset])=>`<button class="btn ${sameColumns(visibleColumns,preset.columns)?"active":""}" data-preset="${key}">${preset.label}</button>`).join("");
+      $("#columnList").innerHTML = `<label class="column-option fixed-option"><input type="checkbox" checked disabled><span>楼盘名称（固定）</span></label>${columnDefs.map(c=>`<label class="column-option"><input type="checkbox" value="${c.key}" ${visibleColumns.includes(c.key)?"checked":""}><span>${esc(c.label)}</span></label>`).join("")}`;
+      document.querySelectorAll("[data-preset]").forEach(btn=>btn.addEventListener("click",()=>setVisibleColumns([...columnPresets[btn.dataset.preset].columns])));
+      $("#columnList").querySelectorAll("input:not([disabled])").forEach(input=>input.addEventListener("change",()=>{
+        const chosen = [...$("#columnList").querySelectorAll("input:not([disabled]):checked")].map(x=>x.value);
+        setVisibleColumns(chosen);
+      }));
+    }
+
+    function openCompare() {
+      const chosen = [...selectedIds].map(id=>records.find(r=>r.id===id)).filter(Boolean);
+      if (chosen.length < 2) return;
+      const dimensions = [
+        ["板块",r=>r.area],["类型",r=>r.type],["面积",r=>r.size],["参考总价",r=>r.price],
+        ["当前判断",r=>`<span class="tag ${fitClass(getFit(r))}">${esc(getFit(r))}</span>`],
+        ["交付 / 房龄",r=>r.delivery],["房票",r=>r.ticket],["适配理由",r=>r.reason],
+        ["主要风险",r=>(r.risks||[]).join("；")]
+      ];
+      $("#compareSub").textContent = `已选 ${chosen.length} 个楼盘 · 横向滑动查看`;
+      $("#compareTable").style.width = `${110 + chosen.length * 190}px`;
+      $("#compareTable").innerHTML = `<thead><tr><th>对比维度</th>${chosen.map(r=>`<th>${esc(r.name)}${r.alias?`<div class="alias">${esc(r.alias)}</div>`:""}</th>`).join("")}</tr></thead><tbody>${dimensions.map(([label,getValue])=>`<tr><td>${esc(label)}</td>${chosen.map(r=>`<td>${label==="当前判断"?getValue(r):esc(getValue(r))}</td>`).join("")}</tr>`).join("")}</tbody>`;
+      $("#compareDialog").showModal();
     }
 
     function updateStats() {
@@ -458,8 +705,11 @@
       }));
     }
 
-    [els.search, els.area, els.ticket, els.fit, els.sort].forEach(el=>el.addEventListener(el.tagName === "INPUT" ? "input" : "change",render));
-    $("#resetFilters").addEventListener("click",()=>{ els.search.value=""; els.area.value=""; els.ticket.value=""; els.fit.value=""; els.sort.value="priority"; render(); });
+    [els.search, els.sort].forEach(el=>el.addEventListener(el.tagName === "INPUT" ? "input" : "change",render));
+    $("#resetFilters").addEventListener("click",()=>{
+      els.search.value=""; els.sort.value="priority"; filterValues={};
+      saveFilterState(); renderActiveFilters(); renderAppliedFilterChips(); render();
+    });
     $("#closeDialog").addEventListener("click",()=>els.dialog.close());
     els.dialog.addEventListener("click",e=>{ if(e.target===els.dialog) els.dialog.close(); });
     $("#personalStage").addEventListener("change",e=>{ personal[activeId]={...getP(activeId),stage:e.target.value}; save(); $("#detailFit").textContent=`当前判断：${e.target.value}`; });
@@ -484,7 +734,22 @@
       e.target.value="";
     });
 
-    initAreas(); render();
+    $("#columnButton").addEventListener("click",()=>{ renderColumnPicker(); $("#columnDialog").showModal(); });
+    $("#closeColumns").addEventListener("click",()=>$("#columnDialog").close());
+    $("#applyColumns").addEventListener("click",()=>$("#columnDialog").close());
+    $("#resetColumns").addEventListener("click",()=>setVisibleColumns([...defaultColumns]));
+    $("#columnDialog").addEventListener("click",e=>{ if(e.target===$("#columnDialog")) $("#columnDialog").close(); });
+    $("#addFilterButton").addEventListener("click",()=>{ renderFilterPicker(); $("#filterDialog").showModal(); });
+    $("#closeFilters").addEventListener("click",()=>$("#filterDialog").close());
+    $("#applyFilters").addEventListener("click",()=>$("#filterDialog").close());
+    $("#resetFilterFields").addEventListener("click",()=>setActiveFilters([...defaultFilterKeys]));
+    $("#filterDialog").addEventListener("click",e=>{ if(e.target===$("#filterDialog")) $("#filterDialog").close(); });
+    $("#compareButton").addEventListener("click",openCompare);
+    $("#closeCompare").addEventListener("click",()=>$("#compareDialog").close());
+    $("#compareDialog").addEventListener("click",e=>{ if(e.target===$("#compareDialog")) $("#compareDialog").close(); });
+    $("#clearCompare").addEventListener("click",()=>{ selectedIds.clear(); render(); });
+
+    renderActiveFilters(); renderFilterPicker(); renderAppliedFilterChips(); renderColumnPicker(); render();
   </script>
 </body>
 </html>
