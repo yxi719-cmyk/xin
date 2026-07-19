@@ -119,8 +119,10 @@
     tbody tr:hover td, tbody tr:hover .select-cell, tbody tr:hover .project-cell { background: #f2f7f4; }
     .project-sub { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; color: var(--muted); font-size: 11px; }
     .project-sub span { padding: 2px 6px; background: #edf3f0; border-radius: 999px; }
+    .project-sub .risk-flag { color: #8a433e; background: #f5e2df; }
+    .project-sub .risk-flag.verify { color: #665d3d; background: #f3ecd9; }
     th[data-column], td[data-column] { min-width: 142px; max-width: 260px; }
-    th[data-column="fit"], td[data-column="fit"], th[data-column="ticket"], td[data-column="ticket"], th[data-column="map"], td[data-column="map"] { min-width: 104px; }
+    th[data-column="ticket"], td[data-column="ticket"], th[data-column="map"], td[data-column="map"] { min-width: 104px; }
     th[data-column="reason"], td[data-column="reason"] { min-width: 260px; white-space: normal; line-height: 1.55; }
     .project-name { display: flex; align-items: center; gap: 7px; font-weight: 720; }
     .project-name.status-focus .project-title { color: #176653; }
@@ -139,7 +141,14 @@
     .tag.ticket { color: #3f6358; background: #edf5f1; border: 1px solid #d9e9e1; }
     .muted { color: var(--muted); }
     .money { font-weight: 700; }
+    .price-note, .commercial-brief, .layout-brief { margin-top: 5px; color: var(--muted); font-size: 11px; font-weight: 500; line-height: 1.45; }
+    .commercial-level { display: inline-flex; align-items: center; min-height: 22px; margin-bottom: 4px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .commercial-level.strong { color: #176653; background: #dff1e9; }
+    .commercial-level.medium { color: #75501c; background: #f5ead4; }
+    .commercial-level.verify { color: #586861; background: #e9eeeb; }
+    .commercial-level.weak { color: #8a433e; background: #f5e2df; }
     .link-btn { padding: 6px 9px; border: 1px solid var(--line); border-radius: 9px; color: var(--brand); background: white; text-decoration: none; font-size: 12px; }
+    .layout-link { display: inline-flex; margin-top: 7px; }
     .cell-score { margin-top: 5px; color: #8a7132; font-size: 10px; font-weight: 700; white-space: nowrap; }
     .empty { padding: 72px 20px; text-align: center; color: var(--muted); }
 
@@ -195,6 +204,36 @@
     .section { margin-top: 24px; }
     .section h3 { margin: 0 0 11px; font-size: 16px; }
     .risk-list { margin: 0; padding-left: 20px; color: #5f6d67; line-height: 1.8; }
+    .commercial-detail { display: grid; gap: 10px; }
+    .commercial-detail-item { padding: 12px 14px; background: #f6f7f5; border-radius: 12px; line-height: 1.65; }
+    .commercial-detail-item span { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; }
+    .commercial-detail-item b { font-size: 14px; }
+    .score-summary { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; padding: 14px 16px; color: #f8fbf9; background: linear-gradient(135deg, #185b4c, #327562); border-radius: 14px; }
+    .score-summary span { font-size: 13px; opacity: .82; }
+    .score-summary small { display: block; margin-top: 3px; font-size: 10px; font-weight: 500; }
+    .score-summary b { font-size: 25px; }
+    .score-radar { margin-bottom: 12px; padding: 10px 8px 6px; background: linear-gradient(180deg, #f7faf8, #f4f6f4); border: 1px solid #e5ebe7; border-radius: 14px; text-align: center; }
+    .score-radar svg { display: block; width: min(100%, 410px); height: auto; margin: 0 auto; overflow: visible; }
+    .radar-grid { fill: none; stroke: #cfdbd5; stroke-width: 1; }
+    .radar-axis { stroke: #d7e0dc; stroke-width: 1; }
+    .radar-shape { fill: rgba(45, 124, 100, .24); stroke: #28745f; stroke-width: 2.2; }
+    .radar-point { fill: #28745f; stroke: #fff; stroke-width: 1.5; }
+    .radar-point.pending { fill: #fff; stroke: #b28a3e; stroke-width: 2.2; }
+    .radar-label { fill: #41564e; font-size: 12px; font-weight: 700; }
+    .radar-score { fill: #8a7132; font-size: 10px; font-weight: 700; }
+    .radar-note { margin: 3px 8px 5px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .score-detail { display: grid; gap: 9px; }
+    .score-breakdown-details { margin-top: 12px; border: 1px solid #e2e9e5; border-radius: 13px; background: #fbfcfb; }
+    .score-breakdown-details summary { padding: 13px 15px; color: var(--brand); cursor: pointer; font-size: 13px; font-weight: 750; }
+    .score-breakdown-details[open] summary { border-bottom: 1px solid #e8edea; }
+    .score-breakdown-details .score-detail-wrap { padding: 12px; }
+    .score-row { padding: 12px 14px; background: #f6f7f5; border-radius: 12px; }
+    .score-row-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .score-row-head b { font-size: 14px; }
+    .score-points { flex: 0 0 auto; color: #806923; font-size: 13px; font-weight: 750; }
+    .score-track { height: 6px; margin: 8px 0; overflow: hidden; background: #e1e8e4; border-radius: 999px; }
+    .score-track i { display: block; height: 100%; background: linear-gradient(90deg, #4b9a82, #d2a249); border-radius: inherit; }
+    .score-basis { color: var(--muted); font-size: 12px; line-height: 1.6; }
     .external-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .external-actions a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; color: var(--brand); background: #f2f7f4; border-radius: 10px; text-decoration: none; }
     .personal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -273,10 +312,10 @@
     <section class="hero">
       <p class="eyebrow">XIANGCHENG HOMEBOOK · 个人自住版</p>
       <h1>相城自住选房清单</h1>
-      <p class="hero-copy">围绕苏州北站和高铁新城通勤，优先筛选120㎡以上、三至四房、近五年新房或次新房。房票是加分项，地段、品质、户型和资金安全优先。</p>
+      <p class="hero-copy">围绕苏州北站和高铁新城通勤，优先筛选120㎡以上、三至四房、近五年新房或次新房。房票折算进有效购房成本，地段、预算、户型、商业生活和品质优先。</p>
       <div class="criteria">
         <span>优先总价 350万左右</span><span>硬上限 380万</span><span>预留装修与税费</span>
-        <span>面积 120–150㎡</span><span>驾车通勤 ≤30分钟</span><span>偏好新房 / 次新</span><span>四代宅加分</span>
+        <span>面积 120–150㎡</span><span>驾车通勤 ≤30分钟</span><span>偏好新房 / 次新</span><span>南北通透、户型规整加分</span>
       </div>
     </section>
 
@@ -291,7 +330,7 @@
       <div class="filter-head">
         <div class="field search"><label for="searchInput">搜索楼盘或推广名</label><input class="control" id="searchInput" placeholder="例如：金地、龙湖、玖峯汇"></div>
         <div class="filter-head-actions">
-          <div class="field sort-field"><label for="sortSelect">排序</label><select class="control" id="sortSelect"><option value="priority">匹配度优先</option><option value="priceAsc">参考总价从低到高</option><option value="areaAsc">面积从小到大</option><option value="name">楼盘名称</option></select></div>
+          <div class="field sort-field"><label for="sortSelect">排序</label><select class="control" id="sortSelect"><option value="priority">总分从高到低</option><option value="priceAsc">参考总价从低到高</option><option value="areaAsc">面积从小到大</option><option value="name">楼盘名称</option></select></div>
           <button class="btn" id="addFilterButton">＋添加筛选 <span class="control-count" id="activeFilterCount">3</span></button>
         </div>
       </div>
@@ -308,11 +347,10 @@
     </section>
 
     <div class="legend">
-      <span><i class="dot" style="background:#57a78e"></i>重点候选</span>
-      <span><i class="dot" style="background:#d2a252"></i>备选</span>
-      <span><i class="dot" style="background:#cc7770"></i>预算边缘</span>
-      <span><i class="dot" style="background:#a94f49"></i>预算需核价</span>
-      <span><i class="dot" style="background:#a9b4af"></i>信息待核实</span>
+      <span><i class="dot" style="background:#57a78e"></i>系统重点 ≥85分</span>
+      <span><i class="dot" style="background:#d2a252"></i>系统备选 75–84分</span>
+      <span><i class="dot" style="background:#a9b4af"></i>观察 &lt;75分</span>
+      <span><i class="dot" style="background:#cc7770"></i>红色小标签为预算、房龄等风险提醒</span>
       <span>点击任意楼盘可记录备注、评分、视频和地图链接</span>
     </div>
 
@@ -334,8 +372,9 @@
 
     <details class="scoring-note">
       <summary>综合适配分是怎么计算的？</summary>
-      <p>这是按照你的自住需求计算的初筛分，不是楼盘品质排名或投资建议。总分100分：区位与通勤25分、预算匹配25分、面积匹配15分、住宅类型10分、交付与房龄10分、当前综合判断10分、房票5分。房票不是必要条件，因此不可用只比可用少1分。</p>
-      <p>区位优先高铁新城、陆慕和元和；最终购房总成本优先控制在350万元左右、最高380万元；面积优先120–150㎡；新房、次新和第四代住宅加分；现房或近五年房龄加分。网页中的公开价格只用于初筛：超过380万元会逐级扣分并提示核价，但不会直接归零或删除，待取得具体房号、折扣和车位税费口径后再作最终判断。</p>
+      <p>这是按照你的自住需求计算的初筛分，不是楼盘品质排名或投资建议。总分100分：预算与有效购房成本25分、区位与通勤20分、商业生活15分、户型12分、面积匹配10分、交付与房龄8分、品质物业7分、产品形态3分。</p>
+      <p>房票不再单独加分，而是折算进预算压力；当前先按可用房票约改善25万元预算压力估算，等你确认具体补贴额度后再调整。第四代住宅只在产品形态里小幅加分，不覆盖预算、通勤和商业判断。公开价格只用于初筛：超过380万元会逐级扣分并提示核价，但不会直接归零或删除。</p>
+      <p>系统推荐颜色只按最终总分生成：85分及以上为重点，75–84分为备选，低于75分为观察。房龄超过五年、面积低于120㎡这类明确违反核心偏好的项目，会在八个基础维度得分后增加“硬条件修正”，同时显示风险标签；因此风险会真实反映进总分，但不会出现一套分数、一套颜色。预算因为价格来源存在误差，仍采用柔性分档扣分，不做硬性归零。户型只有拿到具体图后才判断南北通透、南向面宽、动静分区、空间规整和交通面积；未核实统一按中性分。</p>
       <p>打开“分项分数”后，只在能够量化的字段中显示得分；适配理由、地图和链接不会为了凑数而评分。</p>
     </details>
     <p class="footnote">说明：截图中的项目仅证明它们出现在你提供的人才房票房源表中，不代表目前仍有符合面积、预算的可售房源。公开价格均为初筛线索，最终以具体楼栋、楼层、房号、车位、税费和合同为准。个人备注保存在当前浏览器，换手机或电脑前请先“导出备份”。</p>
@@ -390,11 +429,13 @@
       <div class="match-box"><b id="detailFit"></b><span id="detailReason"></span></div>
       <div class="detail-grid" id="detailGrid"></div>
 
+      <section class="section"><h3>适配雷达图与评分</h3><div class="score-radar" id="scoreRadar"></div><details class="score-breakdown-details"><summary>展开查看各维度详细得分和依据</summary><div class="score-detail-wrap" id="scoreDetail"></div></details></section>
       <section class="section"><h3>风险与待核实</h3><ul class="risk-list" id="detailRisks"></ul></section>
+      <section class="section"><h3>商业生活</h3><div class="commercial-detail" id="commercialDetail"></div></section>
       <section class="section"><h3>快速查询</h3><div class="external-actions" id="externalActions"></div></section>
       <section class="section"><h3>我的记录</h3>
         <div class="personal-grid">
-          <div class="field"><label for="personalStage">我的结论</label><select class="control" id="personalStage"><option>重点</option><option>备选</option><option>预算边缘</option><option>预算需核价</option><option>待核实</option><option>不匹配观察</option></select></div>
+          <div class="field"><label for="personalStage">我的结论（不影响系统推荐）</label><select class="control" id="personalStage"><option value="">暂未记录</option><option>重点</option><option>备选</option><option>预算边缘</option><option>预算需核价</option><option>待核实</option><option>不匹配观察</option></select></div>
           <div class="field"><label for="personalRating">个人评分</label><select class="control" id="personalRating"><option value="">暂未评分</option><option value="5">5分 · 很喜欢</option><option value="4">4分 · 值得看</option><option value="3">3分 · 一般</option><option value="2">2分 · 较弱</option><option value="1">1分 · 不考虑</option></select></div>
           <div class="field full"><label for="personalNote">看房感受、销售报价、楼栋噪音等</label><textarea class="control" id="personalNote" placeholder="例如：143㎡户型不错，但北侧道路噪音要实测；销售口径总价××万，含不含车位待确认。"></textarea></div>
         </div>
@@ -423,8 +464,8 @@
       {id:"gt-10",no:10,name:"大悦繁华雅筑",alias:"大悦繁华图",area:"高铁新城",source:"截图房票名单",ticket:"可用",type:"新房 / 改善",size:"待核实",areaMin:null,price:"参考均价约2.95万/㎡",priceMin:null,delivery:"待核实",fit:"备选",reason:"单价线索处于可研究范围，重点看是否有120–140㎡、最终总成本不超过380万元的房源。",risks:["具体面积段待确认","交付时间与商业施工影响待核实"]},
       {id:"gt-11",no:11,name:"墨香雅宅",alias:"龙湖未来·御湖境",area:"高铁新城",source:"截图房票名单",ticket:"可用",type:"新房 / 四代宅",size:"125 / 143 / 185㎡",areaMin:125,price:"125㎡公开参考约400万",priceMin:400,delivery:"预计2026年交付",fit:"备选",reason:"125㎡满足最低面积，四代宅和低密产品加分；公开参考价略高于上限，仍可询问具体房号和折扣。",risks:["143㎡备案价格大概率难控制在380万元内","确认125㎡真实可售房源及空中庭院使用规则","交付与园林实景需要复核"],sourceUrl:"https://m.jiwu.com/suzhou/loupan/1648004.html"},
       {id:"gt-12",no:12,name:"熙辰上院",alias:"中建熙辰上院",area:"高铁新城",source:"截图房票名单",ticket:"可用",type:"新房 / 改善",size:"待核实",areaMin:null,price:"参考均价约2.8万/㎡",priceMin:null,delivery:"待核实",fit:"备选",reason:"单价初步可控，适合继续核实120㎡以上户型和实际折扣。",risks:["主力面积和得房率待补充","交付时间及周边建设状态待确认"]},
-      {id:"gt-13",no:13,name:"玖峰云境雅筑",alias:"金地玖峯汇",area:"高铁新城",source:"截图房票名单",ticket:"可用",type:"新房 / 四代宅",size:"127 / 144 / 170 / 197㎡",areaMin:127,price:"127–144㎡约281–380万（宣传）",priceMin:281,delivery:"预计2027年后",fit:"重点",reason:"127㎡和144㎡四房与预算、家庭扩张需求很匹配，是当前优先核实对象。",risks:["宣传总价必须落实到具体房号","等待交付时间偏长","周边成熟度及工厂、产业园界面需要现场看"],sourceUrl:"https://www.sohu.com/a/1022363752_100222597"},
-      {id:"gt-14",no:14,name:"星澜启明雅轩",alias:"星澜启明",area:"高铁新城",source:"截图房票名单",ticket:"可用",type:"新房 / 四代宅",size:"135 / 149 / 169㎡",areaMin:135,price:"135㎡按均价粗算约446万",priceMin:446,delivery:"待核实",fit:"预算边缘",reason:"产品和面积合适，但公开均价粗算明显高于预算；先保留作产品比较，仅在出现大幅折扣或特殊房源时继续。",risks:["均价下的低总价房源可能有楼层或位置取舍","最终含车位税费总成本需控制在380万元内","交付时间待确认"],sourceUrl:"https://www.sohu.com/a/1039163140_122151212"},
+      {id:"gt-13",no:13,name:"玖峰云境雅筑",alias:"金地玖峯汇",area:"高铁新城",source:"房票名单 + 用户实拍户型册",ticket:"可用",type:"新房 / 四代宅",size:"127 / 143 / 170 / 197㎡",areaMin:127,price:"127㎡宣传约281万起；143㎡现场手写口径约376–379万",priceMin:376,priceBasis:"评分按更符合需求的143㎡约376万口径",delivery:"预计2027年后",fit:"重点",reason:"127㎡和143㎡户型实用率高，其中143㎡更贴近130–150㎡理想区间；现场价格口径叠加房票后有机会控制在预算内，是优先核实对象。",risks:["127㎡约281万仍是宣传起价，必须落实到具体房号","143㎡手写价格约376–379万，需确认是否含车位、优惠及对应楼层","等待交付时间偏长","周边成熟度及工厂、产业园界面需要现场看"],sourceUrl:"https://www.sohu.com/a/1022363752_100222597"},
+      {id:"gt-14",no:14,name:"星澜启明雅轩",alias:"星澜启明",area:"高铁新城",source:"房票名单 + 用户实拍户型册",ticket:"可用",type:"新房 / 四代宅",size:"135 / 149 / 169㎡",areaMin:135,price:"135㎡现场手写口径约355–403万，中间口径约377万",priceMin:377,priceBasis:"评分按135㎡中间口径约377万",delivery:"待核实",fit:"预算边缘",reason:"135㎡奇偶层户型都较规整，约14.2米南向四开间和大露台明显加分；部分现场价格口径叠加房票后有机会进入380万元内，值得从产品比较升级为重点核价。",risks:["355–403万为户型册手写现场口径，具体数字、房号和优惠需销售复核","低价房源可能对应楼层、位置或付款条件取舍","最终含车位税费总成本需控制在380万元内","交付时间待确认"],sourceUrl:"https://www.sohu.com/a/1039163140_122151212"},
       {id:"gt-15",no:15,name:"锦序",alias:"",area:"高铁新城",source:"截图房票名单",ticket:"可用",type:"新房 / 待核实",size:"待核实",areaMin:null,price:"待核实",priceMin:null,delivery:"待核实",fit:"待核实",reason:"项目资料较少，先作为房票底库保留。",risks:["备案全称与推广名待确认","户型、价格、交付时间待补充"]},
 
       // 截图房票名单：元和街道（序号26–33）
@@ -484,11 +525,11 @@
 
     const priority = {"重点":0,"备选":1,"预算边缘":2,"预算需核价":3,"待核实":4,"不匹配观察":5};
     const storageKey = "xiangcheng-homebook-v1";
-    const columnsKey = "xiangcheng-homebook-columns-v1";
+    const columnsKey = "xiangcheng-homebook-columns-v3";
     const scoreKey = "xiangcheng-homebook-show-scores-v1";
     const filtersKey = "xiangcheng-homebook-filter-fields-v1";
     const filterValuesKey = "xiangcheng-homebook-filter-values-v1";
-    const defaultColumns = ["size","price","fit"];
+    const defaultColumns = ["size","price","commercial","layout"];
     const defaultFilterKeys = ["size","price","fit"];
     let personal = JSON.parse(localStorage.getItem(storageKey) || "{}");
     let visibleColumns = JSON.parse(localStorage.getItem(columnsKey) || "null") || [...defaultColumns];
@@ -506,74 +547,305 @@
 
     const fitClass = fit => fit === "重点" ? "focus" : fit === "备选" ? "backup" : ["预算边缘","预算需核价"].includes(fit) ? "edge" : "verify";
     const getP = id => personal[id] || {};
-    const getFit = r => {
-      const savedStage = getP(r.id).stage;
-      if (savedStage) return savedStage === "超预算" ? "预算需核价" : savedStage;
-      return r.priceMin != null && r.priceMin > 380 && ["重点","备选"].includes(r.fit) ? "预算需核价" : r.fit;
-    };
-    const getReason = r => r.priceMin != null && r.priceMin > 380
-      ? `公开参考价格高于380万元，但价格来源和口径尚未完全核实，先保留候选并重点询问具体房号、折扣及车位税费；最终总成本仍需控制在380万元内。${r.reason}`
+    const getReason = r => effectivePrice(r) != null && effectivePrice(r) > 380
+      ? `按当前房票折算口径后仍高于380万元，但价格来源和口径尚未完全核实，先保留候选并重点询问具体房号、折扣及车位税费；最终总成本仍需控制在380万元内。${r.reason}`
       : r.reason;
     const save = () => { localStorage.setItem(storageKey, JSON.stringify(personal)); updateStats(); };
     const esc = v => String(v ?? "").replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
     const mapUrl = r => `https://uri.amap.com/search?keyword=${encodeURIComponent("苏州相城区 " + (r.alias || r.name))}`;
     const searchUrl = r => `https://www.baidu.com/s?wd=${encodeURIComponent("苏州 相城区 " + (r.alias || r.name) + " 房价 户型")}`;
+    const ticketBudgetOffset = 25;
     const floorplanPages = {
       "gt-05":"https://suzhou.newhouse.fang.com/loupan/1822204872.htm",
       "gt-11":"https://www.anjuke.com/xinfang/su-lp527108/",
-      "gt-13":"https://www.focus.cn/xf/suzhou-110156173/"
+      "gt-13":"https://www.focus.cn/xf/suzhou-110156173/",
+      "yh-31":"https://suzhou.newhouse.fang.com/loupan/1822201160/photo/list_900.htm",
+      "ex-lhqy":"https://www.focus.cn/xf/suzhou-110146629/",
+      "ex-mdyz":"https://m.jiwu.com/suzhou/loupan/828640.html",
+      "ex-jfyy":"https://www.focus.cn/xf/suzhou-20028613/"
     };
-    const floorplanUrl = r => floorplanPages[r.id] || `https://image.baidu.com/search/index?tn=baiduimage&word=${encodeURIComponent("苏州 相城区 " + (r.alias || r.name) + " 户型图")}`;
+    const floorplanImages = {
+      "gt-13":"assets/jiufenghui-127-143.jpg",
+      "gt-14":"assets/xinglan-qiming-135.jpg"
+    };
+    const floorplanUrl = r => floorplanImages[r.id] || floorplanPages[r.id] || `https://image.baidu.com/search/index?tn=baiduimage&word=${encodeURIComponent("苏州 相城区 " + (r.alias || r.name) + " 户型图")}`;
+    const layoutProfiles = {
+      "gt-13":{
+        verified:true,
+        sourceLevel:"user",
+        score:11,
+        summary:"127㎡ 10分；143㎡ 11分（主评143㎡）",
+        basis:"依据用户实拍户型册：127㎡约133%宣传实用率，约7.1米巨幕横厅、南北双阳台和主卧套房，空间效率较强；143㎡约135%宣传实用率、四开间朝南、约5米宽客厅、LDKB餐厨一体、独立电梯厅及大花园露台，整体接近优秀的飞机户型。主要保留项是赠送空间、设备平台和实际交付边界必须以合同及现场为准。"
+      },
+      "gt-14":{
+        verified:true,
+        sourceLevel:"user",
+        score:10,
+        summary:"135㎡奇偶层四房 · 10/12分",
+        basis:"依据用户实拍的135㎡奇数层、偶数层户型册：四室两厅两卫，约14.2米南向四开间，LDK一体化、餐客厅关系清楚，奇偶层均带较大的露台或空中庭院，整体规整且接近偏好的飞机户型。扣分点主要是厨房尺度、部分卧室与卫生间的实际采光通风，以及露台计容、封闭和交付边界仍需核实。"
+      },
+      "gt-05":{
+        verified:true,
+        sourceLevel:"online",
+        score:9,
+        summary:"143㎡改善户型 · 线上初评9/12分",
+        basis:"房天下项目页显示共4张户型图，公开介绍确认105/143/174㎡产品，并将143㎡描述为格局方正、附加值较高的改善户型。当前先按线上初评9分处理；南北通透程度、南向面宽和具体房间尺度仍需打开原图或结合房号复核。"
+      },
+      "ex-mdyz":{
+        verified:true,
+        sourceLevel:"online",
+        score:8,
+        summary:"128/140㎡四房 · 线上初评8/12分",
+        basis:"公开户型页可确认128㎡、140㎡均有四室两厅两卫产品，小区页面显示约5张户型图。面积和房间数符合需求，但当前公开页面未能稳定读取清晰朝向与尺寸，因此只给线上中性偏上分，重点待核南北通透、走廊面积和卫生间采光。"
+      },
+      "ex-lhqy":{
+        verified:true,
+        sourceLevel:"online",
+        score:8,
+        summary:"主看142㎡四房 · 线上初评8/12分",
+        basis:"搜狐焦点户型页确认109㎡、130㎡为三房，142㎡为四室两厅两卫，185㎡为四房三卫。考虑一步到位需求，142㎡应作为主评户型；目前只确认房型和面积，尚未稳定获取清晰平面细节，先按8分处理。"
+      },
+      "yh-31":{
+        verified:true,
+        sourceLevel:"online",
+        score:7,
+        summary:"已找到9张户型图 · 目标户型待对应",
+        basis:"房天下已找到荷岸晓风9张户型图页面，但检索结果未能可靠对应当前记录的128㎡和143㎡具体平面。先保留7分基础值和户型入口，待确定目标房源对应的户型编号后再评价通透性和规整度。"
+      },
+      "ex-jfyy":{
+        verified:true,
+        sourceLevel:"online",
+        score:9,
+        summary:"134㎡四房 · 线上初评9/12分",
+        basis:"公开资料可确认约134㎡四室两厅两卫，客厅和主卧朝南；二手房源页面同时出现南北通透描述。面积和朝向初步符合，但不同楼栋、边中户可能存在差异，且尚未逐项核验走廊、厨卫采光和具体开间，因此暂给9分。"
+      }
+    };
+    const getLayout = r => layoutProfiles[r.id] || {
+      verified:false,
+      sourceLevel:"pending",
+      score:6,
+      summary:"户型图待核实",
+      basis:"尚未拿到可确认的具体户型图，暂按中性6/12分处理。后续重点看南北通透、南向面宽、空间是否方正、动静分区、走廊浪费、暗卫以及承重墙对改造的限制。"
+    };
+    const layoutMarkup = r => {
+      const layout = getLayout(r);
+      const imageLink = floorplanImages[r.id] ? `<a class="link-btn layout-link" href="${floorplanUrl(r)}" target="_blank" rel="noopener" data-external>查看实拍图</a>` : "";
+      const statusText = layout.sourceLevel === "user" ? "实拍已核实" : layout.sourceLevel === "online" ? "线上初评" : "待核实";
+      const statusClass = layout.sourceLevel === "user" ? "strong" : layout.sourceLevel === "online" ? "medium" : "verify";
+      const pageLink = !floorplanImages[r.id] && floorplanPages[r.id] ? `<a class="link-btn layout-link" href="${floorplanUrl(r)}" target="_blank" rel="noopener" data-external>打开户型页</a>` : "";
+      return `<span class="commercial-level ${statusClass}">${statusText}</span><div class="layout-brief">${esc(layout.summary)}</div>${imageLink}${pageLink}`;
+    };
+    const commercialProfiles = [
+      {test:/高铁新城/,level:"强",levelClass:"strong",score:13,brief:"3km商业强，楼下看具体楼栋",near:"楼下便利度差异较大：新盘底商通常要看交付后入住率，成熟组团更容易满足便利店、早餐、药店、快递等日常需求。",within:"重点看高铁吾悦广场、圆融购物中心、大悦春风里、邻里中心等3km生活圈；周末消费、家庭餐饮和亲子活动供给相对强。",judgement:"高铁新城的商业上限高，适合兼顾苏州北站和未来上海通勤；缺点是部分新盘周边仍在兑现，入住前要看实际步行体验。",risks:["新盘楼下商业可能晚于交付成熟","综合体附近楼栋需实测夜间噪音和停车拥堵"]},
+      {test:/陆慕|元和/,level:"强",levelClass:"strong",score:12,brief:"成熟生活区，日常商业方便",near:"成熟社区密度较高，楼下或步行范围内更容易覆盖便利店、生鲜、药店、早餐、小餐饮、快递等高频需求。",within:"3km内可重点核实繁花中心、天虹商场、陆慕老生活区、菜场和邻里型商业；日常便利通常比新城纯新盘更稳。",judgement:"更偏成熟烟火气和即时生活便利，适合自住；但楼下底商太密时，要反向检查油烟、夜宵和停车。",risks:["临街或底商楼栋可能有噪音、油烟","老成熟片区的道路和停车体验需现场感受"]},
+      {test:/中央公园|黄桥/,level:"中",levelClass:"medium",score:9,brief:"商业中等，依赖具体位置",near:"部分社区楼下能满足基本生活，但便利度很吃楼盘位置和入住率。",within:"3km生活圈可能依赖中央公园、活力岛及元和商圈外溢，实际要用地图核实商超、菜场和餐饮密度。",judgement:"商业成熟度处于中等水平，重点核实买菜、早餐、药店和周末餐饮是否能够舒适步行到达。",risks:["商业成熟度不如高铁新城和陆慕元和核心区","早晚高峰通勤和停车需要实测"]},
+      {test:/澄阳/,level:"中",levelClass:"medium",score:8,brief:"生活配套待分楼盘核实",near:"多数项目需要看周边入住率和底商开业情况，楼下商业不宜只听销售口径。",within:"3km内的商业要逐个项目核实，重点看是否需要开车解决买菜、亲子和周末餐饮。",judgement:"区位通勤有研究价值，但商业成熟度要作为现场看房重点。",risks:["新盘周边商业兑现周期不确定","产业和道路界面对居住感受影响较大"]},
+      {test:/太平/,level:"弱",levelClass:"weak",score:7,brief:"镇区商业为主，依赖开车",near:"楼下商业和日常便利度要逐盘核实，不能默认有成熟底商。",within:"3km多以镇区生活商业为主，大型商场和高密度餐饮供给通常弱于高铁新城、陆慕和元和。",judgement:"商业丰富度偏弱，日常生活和周末消费更可能依赖开车解决。",risks:["3km内大商业相对弱","看房时要实测晚间生活便利和回家路况"]},
+      {test:/阳澄湖|望亭|渭塘|黄埭|苏相合作区/,level:"弱",levelClass:"weak",score:6,brief:"偏远或待核实，商业非优势",near:"日常商业便利需要逐盘验证，不能按宣传规划直接加分。",within:"3km生活圈大概率以镇区配套为主，日常商超、餐饮和亲子消费选择相对有限。",judgement:"商业生活便利度偏弱，需要重点确认是否长期依赖开车。",risks:["生活便利可能偏弱","大型商业、教育和医疗资源需要额外确认"]},
+      {test:/.*/,level:"待核实",levelClass:"verify",score:7,brief:"商业待核实",near:"楼下便利店、生鲜、药店、早餐和快递需要现场或地图核实。",within:"3km商场、超市、菜场、亲子消费和餐饮密度待补充。",judgement:"先不因信息不足过度扣分，后续用地图和实地看房修正。",risks:["商业信息不足","销售口径可能把远距离配套说得过近"]}
+    ];
+    const commercialOverrides = {
+      "ex-lhqy":{level:"强",levelClass:"strong",score:13,brief:"成熟商业强，需看楼栋安静度",near:"周边成熟社区商业密度较高，日常买菜、药店、早餐、快递和餐饮更容易步行解决。",within:"3km内成熟商业、社区商业和陆慕元和生活配套较丰富，日常便利性是加分项。",judgement:"很适合自住便利，但靠近商业或主路的楼栋要把夜间噪音、车流和停车作为必查项。",risks:["底商或商业街附近可能有噪音油烟","热门成熟区停车和早晚高峰需要现场感受"]},
+      "ex-rhxy":{level:"强",levelClass:"strong",score:12,brief:"成熟生活配套，日常便利",near:"周边成熟社区商业可满足多数日常需求，楼下是否安静要看具体楼栋。",within:"3km生活圈成熟度较高，商超、餐饮和社区配套更适合长期自住。",judgement:"商业不是短板，日常生活便利度较高。",risks:["临街或近底商楼栋要实测噪音、油烟和停车","周末高峰商业周边车流需现场感受"]},
+      "gt-13":{level:"中",levelClass:"medium",score:10,brief:"大商业近，但兑现和步行感需核实",near:"新盘楼下商业需要等交付和入住率，不能提前按成熟商业计算。",within:"高铁新城大商业资源较强，3km内的综合体和邻里商业是加分项。",judgement:"地段和未来生活圈不错，但交付时间较晚，商业便利要按入住时点重新核价。",risks:["等待交付期间周边界面变化大","宣传距离不等于舒服的步行体验"]},
+      "gt-14":{level:"强",levelClass:"strong",score:13,brief:"3km商业资源强，楼下兑现待看",near:"楼下商业需看具体楼栋与交付后开业情况，临街楼栋要注意噪音。",within:"高铁新城核心商业资源强，3km内周末消费和家庭生活便利度较好。",judgement:"3km商业资源是明显优势，楼下日常便利仍取决于交付后的入住率和开店情况。",risks:["新盘底商兑现时间待确认","商业近的楼栋可能同时带来噪音和停车压力"]}
+    };
+    const getCommercial = r => commercialOverrides[r.id] || commercialProfiles.find(p=>p.test.test(r.area)) || commercialProfiles[commercialProfiles.length - 1];
+    const commercialMarkup = r => {
+      const c = getCommercial(r);
+      return `<span class="commercial-level ${c.levelClass}">${esc(c.level)}</span><div class="commercial-brief">${esc(c.brief)}</div>`;
+    };
+    const effectivePrice = r => r.priceMin == null ? null : Math.max(0, r.priceMin - (r.ticket === "可用" ? ticketBudgetOffset : 0));
+    const budgetText = r => {
+      if (r.priceMin == null) return "价格待核实，暂不按预算一刀切。";
+      const effective = effectivePrice(r);
+      const priceBasis = r.priceBasis ? `；${r.priceBasis}` : "";
+      const suffix = r.ticket === "可用" ? `${priceBasis}；房票按约${ticketBudgetOffset}万抵扣压力估算，评分有效价格约${Math.round(effective)}万` : `${priceBasis}；无房票折算，按原价判断`;
+      if (effective <= 380) return `预算基本可研究${suffix}`;
+      if (effective <= 420) return `预算偏紧但保留弹性${suffix}`;
+      return `明显高于380万，需要特价、议价或特别满意才继续${suffix}`;
+    };
+    const priceMarkup = r => `${esc(r.price)}<div class="price-note">${esc(budgetText(r))}</div>`;
+    const qualityText = r => {
+      const text = `${r.name}${r.alias}${r.type}`;
+      if (/仁恒/.test(text)) return "品质物业强";
+      if (/龙湖|金地|建发|中建|中国铁建|旭辉|招商/.test(text)) return "品牌有加分";
+      if (/低密|洋房/.test(text)) return "产品质感待核实";
+      return "待现场核实";
+    };
     const columnDefs = [
       {key:"area",label:"板块",cell:r=>esc(r.area)},
       {key:"type",label:"类型",cell:r=>esc(r.type)},
       {key:"size",label:"面积",cell:r=>esc(r.size)},
-      {key:"price",label:"参考总价",className:"money",cell:r=>esc(r.price)},
-      {key:"fit",label:"当前判断",cell:r=>`<span class="tag ${fitClass(getFit(r))}">${esc(getFit(r))}</span>`},
+      {key:"price",label:"参考总价",className:"money",cell:priceMarkup},
+      {key:"commercial",label:"商业",cell:commercialMarkup},
+      {key:"layout",label:"户型",cell:layoutMarkup},
       {key:"delivery",label:"交付 / 房龄",cell:r=>esc(r.delivery)},
       {key:"ticket",label:"房票",cell:r=>`<span class="tag ${r.ticket === "可用" ? "ticket" : "verify"}">${esc(r.ticket)}</span>`},
+      {key:"quality",label:"品质物业",cell:r=>qualityText(r)},
       {key:"reason",label:"适配理由",cell:r=>esc(getReason(r))},
-      {key:"floorplan",label:"户型图",cell:r=>`<a class="link-btn" href="${floorplanUrl(r)}" target="_blank" rel="noopener" data-external>${floorplanPages[r.id] ? "户型页" : "查户型图"}</a>`},
+      {key:"floorplan",label:"户型图",cell:r=>`<a class="link-btn" href="${floorplanUrl(r)}" target="_blank" rel="noopener" data-external>${floorplanImages[r.id] ? "实拍图" : floorplanPages[r.id] ? "户型页" : "查户型图"}</a>`},
       {key:"map",label:"地图",cell:r=>`<a class="link-btn" href="${mapUrl(r)}" target="_blank" rel="noopener" data-external>地图</a>`}
     ];
     const columnPresets = {
-      compact: {label:"精简模式",columns:["size","price","fit"]},
-      core: {label:"核心选房",columns:["type","size","price","fit","delivery"]},
+      compact: {label:"精简模式",columns:["size","price","commercial","layout"]},
+      core: {label:"核心选房",columns:["type","size","price","commercial","layout","delivery"]},
       full: {label:"全部信息",columns:columnDefs.map(x=>x.key)}
     };
     const sizeMax = r => Math.max(r.areaMin || 0, ...((r.size.match(/\d+(?:\.\d+)?/g) || []).map(Number)));
-    const areaScore = r => /高铁新城/.test(r.area) ? 25 : /陆慕/.test(r.area) ? 24 : /元和/.test(r.area) ? 22 : /中央公园/.test(r.area) ? 21 : /澄阳/.test(r.area) ? 20 : /太平/.test(r.area) ? 18 : 15;
-    const priceScore = r => r.priceMin == null ? 12 : r.priceMin <= 330 ? 25 : r.priceMin <= 350 ? 24 : r.priceMin <= 380 ? 22 : r.priceMin <= 400 ? 18 : r.priceMin <= 420 ? 15 : r.priceMin <= 450 ? 11 : 7;
+    const areaScore = r => /高铁新城/.test(r.area) ? 20 : /陆慕/.test(r.area) ? 20 : /元和/.test(r.area) ? 18 : /中央公园/.test(r.area) ? 17 : /澄阳/.test(r.area) ? 16 : /黄桥/.test(r.area) ? 15 : /太平/.test(r.area) ? 14 : 10;
+    const priceScore = r => {
+      const effective = effectivePrice(r);
+      if (effective == null) return 12;
+      if (effective <= 330) return 25;
+      if (effective <= 350) return 23;
+      if (effective <= 380) return 21;
+      if (effective <= 400) return 18;
+      if (effective <= 420) return 14;
+      if (effective <= 450) return 9;
+      return 5;
+    };
     const sizeScore = r => {
       const max=sizeMax(r), min=r.areaMin||0;
-      if(max<120) return 3;
-      if(min>=120&&min<=150) return 15;
-      if(min<120&&max>=130) return 13;
-      if(min>150) return 10;
-      return 12;
+      if(max<120) return 2;
+      if(min>=120&&min<=150) return 10;
+      if(min<120&&max>=130) return 8;
+      if(min>150) return 6;
+      return 7;
     };
-    const typeScore = r => /第四代|四代/.test(r.type) ? 10 : /新房|次新/.test(r.type) ? 9 : /现房/.test(r.type) ? 8 : /二手/.test(r.type) ? 7 : 6;
+    const commercialScore = r => getCommercial(r).score;
+    const productScore = r => /第四代|四代/.test(r.type) ? 3 : /低密|洋房/.test(r.type) ? 2 : /新房|次新|现房/.test(r.type) ? 2 : /二手/.test(r.type) ? 1 : 1;
     const deliveryScore = r => {
       const years=(r.delivery.match(/20\d{2}/g)||[]).map(Number), year=years.length?Math.max(...years):null;
-      if(/现房/.test(r.delivery)) return 10;
-      if(year&&year>=2021&&year<=2026&&!/待|预计/.test(r.delivery)) return 9;
-      if(/待|预计/.test(r.delivery)) return year&&year<=2027?7:5;
-      if(year&&year<2021) return 4;
-      if(/次新/.test(r.type)) return 8;
-      return 6;
+      if(/现房/.test(`${r.delivery}${r.type}`)) return 8;
+      if(year&&year>=2021&&year<=2026&&!/待|预计/.test(r.delivery)) return 7;
+      if(/待|预计/.test(r.delivery)) return year&&year<=2027?5:4;
+      if(year&&year<2021) return 3;
+      if(/次新/.test(r.type)) return 7;
+      return 5;
     };
-    const fitScore = r => ({"重点":10,"备选":8,"预算边缘":6,"预算需核价":5,"待核实":5,"不匹配观察":2}[getFit(r)]||5);
-    const scoreBreakdown = r => ({area:[areaScore(r),25],price:[priceScore(r),25],size:[sizeScore(r),15],type:[typeScore(r),10],delivery:[deliveryScore(r),10],fit:[fitScore(r),10],ticket:[r.ticket==="可用"?5:4,5]});
-    const totalScore = r => Object.values(scoreBreakdown(r)).reduce((sum,[score])=>sum+score,0);
+    const qualityScore = r => {
+      const text = `${r.name}${r.alias}${r.type}`;
+      if (/仁恒/.test(text)) return 7;
+      if (/龙湖|金地|建发|中建|中国铁建|旭辉|招商/.test(text)) return 6;
+      if (/低密|洋房/.test(text)) return 4;
+      return 3;
+    };
+    const scoreBreakdown = r => ({price:[priceScore(r),25],area:[areaScore(r),20],commercial:[commercialScore(r),15],layout:[getLayout(r).score,12],size:[sizeScore(r),10],delivery:[deliveryScore(r),8],quality:[qualityScore(r),7],type:[productScore(r),3]});
+    const baseScore = r => Object.values(scoreBreakdown(r)).reduce((sum,[score])=>sum+score,0);
+    const constraintAdjustments = r => {
+      const items = [], max = sizeMax(r);
+      const years = (r.delivery.match(/20\d{2}/g)||[]).map(Number);
+      const completedYear = years.length && !/待|预计/.test(r.delivery) ? Math.max(...years) : null;
+      if (completedYear && completedYear < 2021) {
+        const points = completedYear <= 2018 ? 12 : 8;
+        items.push({code:"age", label:"房龄超偏好", points, basis:`当前线索为${completedYear}年，已超出房龄不超过5年的偏好；在交付/房龄维度扣分之外，再修正-${points}分。`});
+      }
+      if (max > 0 && max < 120) items.push({code:"size", label:"面积不足", points:12, basis:`当前面积线索最大约${max}㎡，未达到120㎡底线，额外修正-12分。`});
+      return items;
+    };
+    const totalAdjustment = r => constraintAdjustments(r).reduce((sum,item)=>sum+item.points,0);
+    const totalScore = r => Math.max(0, baseScore(r) - totalAdjustment(r));
+    const getSystemFit = r => totalScore(r) >= 85 ? "重点" : totalScore(r) >= 75 ? "备选" : "不匹配观察";
+    const getRiskFlags = r => {
+      const flags = constraintAdjustments(r).map(item=>({code:item.code,label:item.label,className:""}));
+      const effective = effectivePrice(r), max = sizeMax(r);
+      if (max === 0) flags.push({code:"info",label:"面积待核实",className:"verify"});
+      if (effective != null && effective > 420) flags.push({code:"budget",label:"明显超预算",className:""});
+      else if (effective != null && effective > 380) flags.push({code:"budget",label:"预算边缘",className:""});
+      if (r.priceMin == null) flags.push({code:"info",label:"价格待核实",className:"verify"});
+      return flags;
+    };
+    const riskFlagsText = r => getRiskFlags(r).map(x=>x.label).join("、") || "暂无硬性提醒";
+    const scoreLabels = {price:"预算与有效购房成本",area:"区位与通勤",layout:"户型",commercial:"商业生活",size:"面积匹配",delivery:"交付与房龄",quality:"品质物业",type:"产品形态"};
+    const scoreBasis = (r,key) => {
+      if (key === "price") {
+        if (r.priceMin == null) return "价格信息待核实，暂按中性12分处理，避免因为缺少报价直接淘汰。";
+        const ticketText = r.ticket === "可用" ? `房票暂按${ticketBudgetOffset}万元折算` : "不含房票折算";
+        const basisText = r.priceBasis ? `${r.priceBasis}；` : "";
+        return `${basisText}${ticketText}，评分有效购房成本约${Math.round(effectivePrice(r))}万元。380万元以内得分较高，超过后逐档柔性扣分。`;
+      }
+      if (key === "area") {
+        if (/高铁新城|陆慕/.test(r.area)) return `${r.area}最符合苏州北站、高铁新城及未来上海方向的通勤需求，因此取得该维度最高分。`;
+        if (/元和/.test(r.area)) return `${r.area}生活成熟、通勤方向较匹配，但相较高铁新城或陆慕核心位置略作扣分。`;
+        if (/中央公园|澄阳|黄桥|太平/.test(r.area)) return `${r.area}仍可作为相城区自住候选，但通勤便利或位置优先级低于高铁新城、陆慕和元和。`;
+        return `${r.area}与当前重点通勤方向匹配度相对较低，因此区位分较保守。`;
+      }
+      if (key === "layout") return getLayout(r).basis;
+      if (key === "size") {
+        const max = sizeMax(r), min = r.areaMin || 0;
+        if (!max) return "面积信息待核实，当前按保守分处理。";
+        if (max < 120) return `现有面积线索最大约${max}㎡，未达到120㎡底线。`;
+        if (min >= 120 && min <= 150) return `起步面积约${min}㎡，直接落在120–150㎡的主要需求区间。`;
+        if (min < 120 && max >= 130) return `虽然小户型低于120㎡，但该项目有约${max}㎡户型可选，仍能覆盖130–150㎡目标。`;
+        if (min > 150) return `起步面积约${min}㎡，超过理想面积区间，通常也会带来更高总价。`;
+        return `${r.size}可覆盖120㎡以上需求，但与130–150㎡理想区间并非完全贴合。`;
+      }
+      if (key === "commercial") {
+        const c = getCommercial(r);
+        return `${c.brief}。${c.judgement}`;
+      }
+      if (key === "delivery") {
+        if (/现房/.test(r.delivery)) return "现房可直接核验并缩短等待时间，最符合当前偏好。";
+        if (/次新/.test(r.type)) return `${r.delivery}，房龄和入住时间整体较符合五年内、尽快入住的要求。`;
+        if (/待|预计/.test(r.delivery)) return `${r.delivery}，需要等待且存在交付时点不确定性，因此未给满分。`;
+        const years = (r.delivery.match(/20\d{2}/g)||[]).map(Number);
+        if (years.some(y=>y<2021)) return `${r.delivery}，房龄可能超过五年偏好，需进一步核实。`;
+        return `${r.delivery}，当前信息不足，暂按中性偏保守分处理。`;
+      }
+      if (key === "quality") return `${qualityText(r)}。这一项占7分，最终仍要通过物业口碑、公共区域、外立面和实际维护情况校正。`;
+      if (key === "type") {
+        if (/第四代|四代/.test(r.type)) return "第四代住宅是加分项，但本维度满分仅3分，不让产品概念压过地段、预算、户型和商业。";
+        if (/低密|洋房/.test(r.type)) return "低密或洋房对自住体验有一定加分，但仍需结合楼间距、得房率和物业实测。";
+        if (/新房|次新|现房/.test(r.type)) return "新房、次新或现房符合房龄偏好，取得基础加分。";
+        return "产品形态不是当前主要优势，按基础分处理。";
+      }
+      return "按当前购房需求进行初步估算。";
+    };
+    const scoreDetailMarkup = r => {
+      const breakdown = scoreBreakdown(r);
+      const rows = Object.entries(breakdown).map(([key,[score,max]])=>`<div class="score-row"><div class="score-row-head"><b>${esc(scoreLabels[key])}</b><span class="score-points">${score} / ${max}分</span></div><div class="score-track"><i style="width:${Math.round(score/max*100)}%"></i></div><div class="score-basis">${esc(scoreBasis(r,key))}</div></div>`).join("");
+      const adjustments = constraintAdjustments(r);
+      const adjustmentRows = adjustments.map(item=>`<div class="score-row"><div class="score-row-head"><b>硬条件修正 · ${esc(item.label)}</b><span class="score-points">-${item.points}分</span></div><div class="score-basis">${esc(item.basis)}</div></div>`).join("");
+      const formula = adjustments.length ? `基础${baseScore(r)}分 − 硬条件修正${totalAdjustment(r)}分` : `基础维度合计${baseScore(r)}分`;
+      return `<div class="score-summary"><span>个人自住需求适配分<small>${formula}</small></span><b>${totalScore(r)} / 100</b></div><div class="score-detail">${rows}${adjustmentRows}</div>`;
+    };
+    const radarMarkup = r => {
+      const breakdown = scoreBreakdown(r), entries = Object.entries(breakdown);
+      const shortLabels = {price:"预算",area:"区位",layout:"户型",commercial:"商业",size:"面积",delivery:"交付",quality:"品质",type:"产品"};
+      const cx=170, cy=170, radius=105, labelRadius=145, count=entries.length;
+      const point = (index,ratio,rad=radius) => {
+        const angle=-Math.PI/2 + index*2*Math.PI/count;
+        return [cx+Math.cos(angle)*rad*ratio, cy+Math.sin(angle)*rad*ratio];
+      };
+      const polygon = ratio => entries.map((_,i)=>point(i,ratio).map(n=>n.toFixed(1)).join(",")).join(" ");
+      const grid = [.25,.5,.75,1].map(level=>`<polygon class="radar-grid" points="${polygon(level)}"></polygon>`).join("");
+      const axes = entries.map((_,i)=>{ const [x,y]=point(i,1); return `<line class="radar-axis" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"></line>`; }).join("");
+      const dataPoints = entries.map(([key,[score,max]],i)=>point(i,score/max).map(n=>n.toFixed(1)).join(",")).join(" ");
+      const dots = entries.map(([key,[score,max]],i)=>{ const [x,y]=point(i,score/max); const pending=key==="layout"&&!getLayout(r).verified; return `<circle class="radar-point ${pending?"pending":""}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"><title>${esc(scoreLabels[key])}：${score}/${max}分${pending?"（待核实）":""}</title></circle>`; }).join("");
+      const labels = entries.map(([key,[score,max]],i)=>{
+        const [x,y]=point(i,1,labelRadius), anchor=x<cx-8?"end":x>cx+8?"start":"middle";
+        const pending=key==="layout"&&!getLayout(r).verified;
+        return `<text class="radar-label" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}"><tspan x="${x.toFixed(1)}">${shortLabels[key]}${pending?"*":""}</tspan><tspan class="radar-score" x="${x.toFixed(1)}" dy="13">${score}/${max}</tspan></text>`;
+      }).join("");
+      const layout = getLayout(r);
+      const layoutNote = layout.sourceLevel === "user" ? "户型轴已采用你提供的实拍户型册评分。" : layout.sourceLevel === "online" ? "户型轴采用公开户型页初评；拿到清晰原图或具体房号后还会继续校正。" : "* 户型图尚未核实，暂按6/12中性分；补齐代表户型图后，雷达图和总分会自动更新。";
+      const adjustmentNote = constraintAdjustments(r).length ? ` 总分另含硬条件修正：${constraintAdjustments(r).map(x=>`${x.label}-${x.points}分`).join("、")}。` : "";
+      const note = layoutNote + adjustmentNote;
+      return `<svg viewBox="0 0 340 340" role="img" aria-label="${esc(r.name)}八维适配雷达图">${grid}${axes}<polygon class="radar-shape" points="${dataPoints}"></polygon>${dots}${labels}</svg><div class="radar-note">${esc(note)}</div>`;
+    };
     const scoreMarkup = (r,key) => {
       const item=scoreBreakdown(r)[key];
       return showScores&&item?`<div class="cell-score">适配 ${item[0]}/${item[1]}</div>`:"";
     };
     const filterDefs = [
       {key:"size",label:"面积",placeholder:"不限面积",options:[["120","有120㎡以上"],["130","有130㎡以上"],["140","有140㎡以上"],["150","有150㎡以上"]],matches:(r,v)=>sizeMax(r)>=Number(v)},
-      {key:"price",label:"参考总价",placeholder:"不限总价",options:[["300","参考最低总价≤300万"],["330","参考最低总价≤330万"],["350","参考最低总价≤350万"],["380","参考最低总价≤380万"]],matches:(r,v)=>(r.priceMin??9999)<=Number(v)},
-      {key:"fit",label:"当前判断",placeholder:"全部判断",options:[["重点","重点"],["备选","备选"],["预算边缘","预算边缘"],["预算需核价","预算需核价"],["待核实","待核实"],["不匹配观察","不匹配观察"]],matches:(r,v)=>getFit(r)===v},
+      {key:"price",label:"有效预算",placeholder:"不限预算",options:[["300","有效价格≤300万"],["330","有效价格≤330万"],["350","有效价格≤350万"],["380","有效价格≤380万"],["420","有效价格≤420万"]],matches:(r,v)=>(effectivePrice(r)??9999)<=Number(v)},
+      {key:"fit",label:"系统推荐",placeholder:"全部推荐",options:[["重点","重点（≥85分）"],["备选","备选（75–84分）"],["不匹配观察","观察（<75分）"]],matches:(r,v)=>getSystemFit(r)===v},
+      {key:"risk",label:"风险提醒",placeholder:"全部风险",options:[["budget","预算风险"],["age","房龄超偏好"],["size","面积风险"],["info","信息待核实"]],matches:(r,v)=>getRiskFlags(r).some(x=>x.code===v)},
       {key:"area",label:"板块",placeholder:"全部板块",options:()=>[...new Set(records.map(r=>r.area))].sort((a,b)=>a.localeCompare(b,"zh")).map(x=>[x,x]),matches:(r,v)=>r.area===v},
+      {key:"commercial",label:"商业成熟度",placeholder:"不限商业",options:[["强","商业强"],["中","商业中等"],["弱","商业偏弱"],["待核实","商业待核实"]],matches:(r,v)=>getCommercial(r).level===v},
+      {key:"layout",label:"户型核实",placeholder:"全部户型",options:[["verified","已有户型图评分"],["pending","户型待核实"]],matches:(r,v)=>getLayout(r).verified === (v==="verified")},
       {key:"type",label:"住宅类型",placeholder:"全部类型",options:[["新房","新房"],["次新","次新"],["二手","二手"],["第四代","第四代住宅"],["洋房","洋房"]],matches:(r,v)=>v==="新房" ? r.type.includes("新房")&&!r.type.includes("次新") : r.type.includes(v)},
       {key:"delivery",label:"交付 / 房龄",placeholder:"不限交付",options:[["ready","现房 / 已交付"],["pending","待交付"],["recent","2021年及以后"]],matches:(r,v)=>{
         const years=(r.delivery.match(/20\d{2}/g)||[]).map(Number);
@@ -646,7 +918,7 @@
       if (els.sort.value === "priceAsc") list.sort((a,b)=>(a.priceMin ?? 9999)-(b.priceMin ?? 9999));
       else if (els.sort.value === "areaAsc") list.sort((a,b)=>(a.areaMin ?? 9999)-(b.areaMin ?? 9999));
       else if (els.sort.value === "name") list.sort((a,b)=>a.name.localeCompare(b.name,"zh"));
-      else list.sort((a,b)=>(priority[getFit(a)]-priority[getFit(b)]) || (Number(getP(b.id).favorite)-Number(getP(a.id).favorite)) || a.name.localeCompare(b.name,"zh"));
+      else list.sort((a,b)=>(totalScore(b)-totalScore(a)) || (Number(getP(b.id).favorite)-Number(getP(a.id).favorite)) || (priority[getSystemFit(a)]-priority[getSystemFit(b)]) || a.name.localeCompare(b.name,"zh"));
       return list;
     }
 
@@ -663,7 +935,7 @@
       els.thead.innerHTML = `<th class="select-cell">选</th><th class="project-cell">楼盘</th>${activeColumns.map(c=>`<th data-column="${c.key}">${esc(c.label)}</th>`).join("")}`;
       els.tbody.innerHTML = list.map(r => `<tr data-id="${r.id}">
         <td class="select-cell"><input class="compare-check" type="checkbox" data-compare-select="${r.id}" ${selectedIds.has(r.id) ? "checked" : ""} aria-label="选择${esc(r.name)}进行对比"></td>
-        <td class="project-cell"><div class="project-name status-${fitClass(getFit(r))}">${starButton(r)}<span class="project-title">${esc(r.name)}</span><span class="overall-score">${totalScore(r)}分</span></div><div class="project-sub"><span>${esc(r.area)}</span></div></td>
+        <td class="project-cell"><div class="project-name status-${fitClass(getSystemFit(r))}">${starButton(r)}<span class="project-title">${esc(r.name)}</span><span class="overall-score">${totalScore(r)}分</span></div><div class="project-sub"><span>${esc(r.area)}</span>${getRiskFlags(r).map(x=>`<span class="risk-flag ${x.className||""}">${esc(x.label)}</span>`).join("")}</div></td>
         ${activeColumns.map(c=>`<td data-column="${c.key}" class="${c.className||""}">${c.cell(r)}${scoreMarkup(r,c.key)}</td>`).join("")}
       </tr>`).join("");
       els.cards.innerHTML = "";
@@ -757,20 +1029,21 @@
       if (chosen.length < 2) return;
       const dimensions = [
         ["综合适配分",r=>`${totalScore(r)}分`],["板块",r=>r.area],["类型",r=>r.type],["面积",r=>r.size],["参考总价",r=>r.price],
-        ["当前判断",r=>`<span class="tag ${fitClass(getFit(r))}">${esc(getFit(r))}</span>`],
-        ["交付 / 房龄",r=>r.delivery],["房票",r=>r.ticket],["适配理由",r=>getReason(r)],
+        ["有效预算判断",r=>budgetText(r)],["户型判断",r=>getLayout(r).summary],["商业简述",r=>getCommercial(r).brief],
+        ["系统推荐",r=>`<span class="tag ${fitClass(getSystemFit(r))}">${esc(getSystemFit(r))}</span>`],
+        ["风险提醒",r=>riskFlagsText(r)],["交付 / 房龄",r=>r.delivery],["房票",r=>r.ticket],["适配理由",r=>getReason(r)],
         ["主要风险",r=>(r.risks||[]).join("；")]
       ];
       $("#compareSub").textContent = `已选 ${chosen.length} 个楼盘 · 横向滑动查看`;
       $("#compareTable").style.width = `${110 + chosen.length * 190}px`;
-      $("#compareTable").innerHTML = `<thead><tr><th>对比维度</th>${chosen.map(r=>`<th>${esc(r.name)}${r.alias?`<div class="alias">${esc(r.alias)}</div>`:""}</th>`).join("")}</tr></thead><tbody>${dimensions.map(([label,getValue])=>`<tr><td>${esc(label)}</td>${chosen.map(r=>`<td>${label==="当前判断"?getValue(r):esc(getValue(r))}</td>`).join("")}</tr>`).join("")}</tbody>`;
+      $("#compareTable").innerHTML = `<thead><tr><th>对比维度</th>${chosen.map(r=>`<th>${esc(r.name)}${r.alias?`<div class="alias">${esc(r.alias)}</div>`:""}</th>`).join("")}</tr></thead><tbody>${dimensions.map(([label,getValue])=>`<tr><td>${esc(label)}</td>${chosen.map(r=>`<td>${label==="系统推荐"?getValue(r):esc(getValue(r))}</td>`).join("")}</tr>`).join("")}</tbody>`;
       $("#compareDialog").showModal();
     }
 
     function updateStats() {
       $("#totalStat").textContent = records.length;
       $("#ticketStat").textContent = records.filter(r=>r.ticket === "可用").length;
-      $("#focusStat").textContent = records.filter(r=>["重点","备选"].includes(getFit(r))).length;
+      $("#focusStat").textContent = records.filter(r=>["重点","备选"].includes(getSystemFit(r))).length;
       $("#favoriteStat").textContent = records.filter(r=>getP(r.id).favorite).length;
     }
 
@@ -779,16 +1052,29 @@
       const r = records.find(x=>x.id===id), p = getP(id);
       $("#detailName").textContent = r.name;
       $("#detailSub").textContent = [r.alias, r.area, `房票${r.ticket}`].filter(Boolean).join(" · ");
-      $("#detailFit").textContent = `当前判断：${getFit(r)}`;
+      $("#detailFit").textContent = `系统推荐：${getSystemFit(r)} · ${totalScore(r)}分`;
       $("#detailReason").textContent = getReason(r);
-      const details = [["综合适配分",`${totalScore(r)}分`],["推广名",r.alias||"—"],["板块",r.area],["产品类型",r.type],["面积线索",r.size],["参考总价",r.price],["交付 / 房龄",r.delivery],["房票状态",r.ticket]];
+      const c = getCommercial(r);
+      const details = [["系统推荐",getSystemFit(r)],["综合适配分",`${totalScore(r)}分`],["风险提醒",riskFlagsText(r)],["推广名",r.alias||"—"],["板块",r.area],["产品类型",r.type],["面积线索",r.size],["户型判断",getLayout(r).summary],["参考总价",r.price],["有效预算判断",budgetText(r)],["交付 / 房龄",r.delivery],["房票状态",r.ticket],["品质物业",qualityText(r)]];
       $("#detailGrid").innerHTML = details.map(([k,v])=>`<div class="detail-item"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
-      $("#detailRisks").innerHTML = r.risks.map(x=>`<li>${esc(x)}</li>`).join("");
-      $("#externalActions").innerHTML = `<a href="${floorplanUrl(r)}" target="_blank" rel="noopener">${floorplanPages[r.id] ? "查看户型页" : "搜索户型图"}</a><a href="${mapUrl(r)}" target="_blank" rel="noopener">高德地图</a><a href="${searchUrl(r)}" target="_blank" rel="noopener">搜索最新房源</a>${r.sourceUrl ? `<a href="${r.sourceUrl}" target="_blank" rel="noopener">查看参考来源</a>` : ""}`;
-      $("#personalStage").value = getFit(r);
+      $("#scoreRadar").innerHTML = radarMarkup(r);
+      $("#scoreDetail").innerHTML = scoreDetailMarkup(r);
+      const automaticRisks = getRiskFlags(r).map(x=>`系统提醒：${x.label}`);
+      $("#detailRisks").innerHTML = [...automaticRisks,...r.risks].map(x=>`<li>${esc(x)}</li>`).join("");
+      $("#commercialDetail").innerHTML = [
+        ["商业成熟度",`${c.level} · ${commercialScore(r)}/15分`],
+        ["楼下 / 步行范围",c.near],
+        ["3km生活圈",c.within],
+        ["我的判断",c.judgement],
+        ["商业风险",(c.risks||[]).join("；")]
+      ].map(([k,v])=>`<div class="commercial-detail-item"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+      $("#externalActions").innerHTML = `<a href="${floorplanUrl(r)}" target="_blank" rel="noopener">${floorplanImages[r.id] ? "查看实拍户型图" : floorplanPages[r.id] ? "查看户型页" : "搜索户型图"}</a><a href="${mapUrl(r)}" target="_blank" rel="noopener">高德地图</a><a href="${searchUrl(r)}" target="_blank" rel="noopener">搜索最新房源</a>${r.sourceUrl ? `<a href="${r.sourceUrl}" target="_blank" rel="noopener">查看参考来源</a>` : ""}`;
+      $("#personalStage").value = p.stage || "";
       $("#personalRating").value = p.rating || "";
       $("#personalNote").value = p.note || "";
-      $("#sourceNote").textContent = r.ticket === "可用" ? "该项目在你提供的相城区人才房票房源名单中，页面按“可用房票”处理；具体适用户型、库存和办理条件仍需购房前确认。" : "该项目不在你提供的房票名单中，页面按“不可用房票”处理。";
+      const ticketSourceNote = r.ticket === "可用" ? "该项目在你提供的相城区人才房票房源名单中，页面按“可用房票”处理；具体适用户型、库存和办理条件仍需购房前确认。" : "该项目不在你提供的房票名单中，页面按“不可用房票”处理。";
+      const layoutSourceNote = floorplanImages[r.id] ? " 户型判断来自你提供的现场实拍户型册；宣传实用率、赠送面积和手写价格仍需以销售书面口径、合同和实际交付为准。" : getLayout(r).sourceLevel === "online" ? " 户型判断来自公开房产页面初评，已提供原页面入口；具体朝向、边中户和实际尺寸仍需按房号复核。" : "";
+      $("#sourceNote").textContent = ticketSourceNote + layoutSourceNote;
       renderSavedLinks();
       els.dialog.showModal();
     }
@@ -810,10 +1096,6 @@
     els.dialog.addEventListener("click",e=>{ if(e.target===els.dialog) els.dialog.close(); });
     $("#personalStage").addEventListener("change",e=>{
       personal[activeId]={...getP(activeId),stage:e.target.value}; save();
-      $("#detailFit").textContent=`当前判断：${e.target.value}`;
-      const record=records.find(r=>r.id===activeId), scoreCell=$("#detailGrid .detail-item b");
-      if(record&&scoreCell) scoreCell.textContent=`${totalScore(record)}分`;
-      render();
     });
     $("#personalRating").addEventListener("change",e=>{ personal[activeId]={...getP(activeId),rating:e.target.value}; save(); });
     $("#personalNote").addEventListener("input",e=>{ personal[activeId]={...getP(activeId),note:e.target.value}; save(); });
