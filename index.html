@@ -580,7 +580,7 @@
       $("#focusLegend").innerHTML = `<i class="dot" style="background:#57a78e"></i>系统重点 ≥${appConfig.recommendation.focusMin}分`;
       $("#backupLegend").innerHTML = `<i class="dot" style="background:#d2a252"></i>系统备选 ${appConfig.recommendation.backupMin}–${appConfig.recommendation.focusMin-1}分`;
       $("#watchLegend").innerHTML = `<i class="dot" style="background:#a9b4af"></i>观察 &lt;${appConfig.recommendation.backupMin}分`;
-      $("#scoreWeightCopy").textContent = `这是按照你的自住需求计算的初筛分，不是楼盘品质排名或投资建议。总分100分：预算与有效购房成本${w.price}分、区位与通勤${w.area}分、商业生活${w.commercial}分、户型${w.layout}分、面积匹配${w.size}分、交付与房龄${w.delivery}分、品质物业${w.quality}分、产品形态${w.type}分。商业仍作为一个${w.commercial}分维度，内部统一由“楼下及步行商业${c.walk}分 + 3km商业资源${c.radius3km}分”组成；打开楼盘后可查看具体拆分。`;
+      $("#scoreWeightCopy").textContent = `这是按照你的自住需求计算的初筛分，不是楼盘品质排名或投资建议。总分100分：预算与有效购房成本${w.price}分、区位与通勤${w.area}分、商业生活${w.commercial}分、户型${w.layout}分、面积匹配${w.size}分、交付与房龄${w.delivery}分、品质物业${w.quality}分、产品形态${w.type}分。商业仍作为一个${w.commercial}分维度，内部统一由“楼下及步行商业${c.walk}分 + 3km现有商业资源${c.radius3km}分”组成；规划、招商中、待交付或无法确认已开业的商业一律按0分，打开楼盘后可查看具体拆分。`;
       $("#budgetRuleCopy").textContent = `房票不再单独加分，而是折算进预算压力；当前先按可用房票约改善${appConfig.budget.ticketOffset}万元预算压力估算。第四代住宅只在产品形态里小幅加分。公开价格只用于初筛：超过${appConfig.budget.hardMax}万元会逐级扣分并提示核价，但不会直接归零或删除。`;
       $("#recommendationRuleCopy").textContent = `系统推荐颜色只按最终总分生成：${appConfig.recommendation.focusMin}分及以上为重点，${appConfig.recommendation.backupMin}–${appConfig.recommendation.focusMin-1}分为备选，低于${appConfig.recommendation.backupMin}分为观察。房龄超过${appConfig.preferences.maxAgeYears}年、面积低于${appConfig.preferences.minArea}㎡会增加硬条件修正并显示风险标签；预算仍采用柔性分档扣分。户型未核实统一按中性分。`;
     }
@@ -676,24 +676,37 @@
       return `<span class="commercial-level ${statusClass}">${statusText}</span><div class="layout-brief">${esc(layout.summary)}</div>${imageLink}${pageLink}`;
     };
     const commercialProfiles = [
-      {test:/高铁新城/,level:"强",levelClass:"strong",walkScore:4,radiusScore:9,brief:"3km商业强，楼下看具体楼栋",near:"楼下便利度差异较大：新盘底商通常要看交付后入住率，成熟组团更容易满足便利店、早餐、药店、快递等日常需求。",within:"重点看高铁吾悦广场、圆融购物中心、大悦春风里、邻里中心等3km生活圈；周末消费、家庭餐饮和亲子活动供给相对强。",judgement:"高铁新城的商业上限高，适合兼顾苏州北站和未来上海通勤；缺点是部分新盘周边仍在兑现，入住前要看实际步行体验。",risks:["新盘楼下商业可能晚于交付成熟","综合体附近楼栋需实测夜间噪音和停车拥堵"]},
-      {test:/陆慕|元和/,level:"强",levelClass:"strong",walkScore:6,radiusScore:6,brief:"成熟生活区，日常商业方便",near:"成熟社区密度较高，楼下或步行范围内更容易覆盖便利店、生鲜、药店、早餐、小餐饮、快递等高频需求。",within:"3km内可重点核实繁花中心、天虹商场、陆慕老生活区、菜场和邻里型商业；日常便利通常比新城纯新盘更稳。",judgement:"更偏成熟烟火气和即时生活便利，适合自住；但楼下底商太密时，要反向检查油烟、夜宵和停车。",risks:["临街或底商楼栋可能有噪音、油烟","老成熟片区的道路和停车体验需现场感受"]},
-      {test:/中央公园|黄桥/,level:"中",levelClass:"medium",walkScore:4,radiusScore:5,brief:"商业中等，依赖具体位置",near:"部分社区楼下能满足基本生活，但便利度很吃楼盘位置和入住率。",within:"3km生活圈可能依赖中央公园、活力岛及元和商圈外溢，实际要用地图核实商超、菜场和餐饮密度。",judgement:"商业成熟度处于中等水平，重点核实买菜、早餐、药店和周末餐饮是否能够舒适步行到达。",risks:["商业成熟度不如高铁新城和陆慕元和核心区","早晚高峰通勤和停车需要实测"]},
-      {test:/澄阳/,level:"中",levelClass:"medium",walkScore:3,radiusScore:5,brief:"生活配套待分楼盘核实",near:"多数项目需要看周边入住率和底商开业情况，楼下商业不宜只听销售口径。",within:"3km内的商业要逐个项目核实，重点看是否需要开车解决买菜、亲子和周末餐饮。",judgement:"区位通勤有研究价值，但商业成熟度要作为现场看房重点。",risks:["新盘周边商业兑现周期不确定","产业和道路界面对居住感受影响较大"]},
-      {test:/太平/,level:"弱",levelClass:"weak",walkScore:4,radiusScore:3,brief:"镇区商业为主，依赖开车",near:"楼下商业和日常便利度要逐盘核实，不能默认有成熟底商。",within:"3km多以镇区生活商业为主，大型商场和高密度餐饮供给通常弱于高铁新城、陆慕和元和。",judgement:"商业丰富度偏弱，日常生活和周末消费更可能依赖开车解决。",risks:["3km内大商业相对弱","看房时要实测晚间生活便利和回家路况"]},
-      {test:/阳澄湖|望亭|渭塘|黄埭|苏相合作区/,level:"弱",levelClass:"weak",walkScore:3,radiusScore:3,brief:"偏远或待核实，商业非优势",near:"日常商业便利需要逐盘验证，不能按宣传规划直接加分。",within:"3km生活圈大概率以镇区配套为主，日常商超、餐饮和亲子消费选择相对有限。",judgement:"商业生活便利度偏弱，需要重点确认是否长期依赖开车。",risks:["生活便利可能偏弱","大型商业、教育和医疗资源需要额外确认"]},
-      {test:/.*/,level:"待核实",levelClass:"verify",walkScore:3,radiusScore:4,brief:"商业待核实",near:"楼下便利店、生鲜、药店、早餐和快递需要现场或地图核实。",within:"3km商场、超市、菜场、亲子消费和餐饮密度待补充。",judgement:"先不因信息不足过度扣分，后续用地图和实地看房修正。",risks:["商业信息不足","销售口径可能把远距离配套说得过近"]}
+      {test:/高铁新城/,walkScore:0,walkEvidence:"unverified",radiusScore:9,brief:"3km商业强，楼下现状待核实",near:"楼下便利度差异较大；未确认已经开业并可步行使用前，底商、规划商业和招商口径均按0分。",within:"重点看高铁吾悦广场、圆融购物中心、大悦春风里、邻里中心等3km生活圈；周末消费、家庭餐饮和亲子活动供给相对强。",judgement:"高铁新城的3km商业上限高，但楼下商业必须按实际开业现状单独确认。",risks:["新盘楼下商业可能晚于交付成熟","综合体附近楼栋需实测夜间噪音和停车拥堵"]},
+      {test:/陆慕|元和/,walkScore:0,walkEvidence:"unverified",radiusScore:6,brief:"成熟生活区，但楼下需逐盘确认",near:"板块成熟不等于具体楼盘楼下商业已确认；未拿到明确现状证据前，步行商业暂按0分。",within:"3km内可重点核实繁花中心、天虹商场、陆慕老生活区、菜场和邻里型商业。",judgement:"成熟烟火气是潜在优势，但必须落实到具体小区入口和真实步行路线。",risks:["临街或底商楼栋可能有噪音、油烟","老成熟片区的道路和停车体验需现场感受"]},
+      {test:/中央公园|黄桥/,walkScore:0,walkEvidence:"unverified",radiusScore:5,brief:"商业中等，楼下待核实",near:"部分社区可能有基本生活商业，但未落实到具体楼盘前按0分。",within:"3km生活圈可能依赖中央公园、活力岛及元和商圈外溢，需用地图核实商超、菜场和餐饮密度。",judgement:"商业成熟度中等，重点核实现有而非规划配套。",risks:["商业成熟度不如高铁新城和陆慕元和核心区","早晚高峰通勤和停车需要实测"]},
+      {test:/澄阳/,walkScore:0,walkEvidence:"unverified",radiusScore:5,brief:"生活配套待逐盘核实",near:"楼下商业不按规划和销售口径计分，只有确认已开业才加分。",within:"3km内商业需逐个项目核实，重点看是否需要开车解决买菜、亲子和周末餐饮。",judgement:"商业成熟度要作为现场看房重点。",risks:["新盘周边商业兑现周期不确定","产业和道路界面对居住感受影响较大"]},
+      {test:/太平/,walkScore:0,walkEvidence:"unverified",radiusScore:3,brief:"镇区商业为主，楼下待核实",near:"楼下商业和日常便利度未确认，暂按0分。",within:"3km多以镇区生活商业为主，大型商场和高密度餐饮供给通常较弱。",judgement:"日常生活和周末消费更可能依赖开车解决。",risks:["3km内大商业相对弱","看房时要实测晚间生活便利和回家路况"]},
+      {test:/阳澄湖|望亭|渭塘|黄埭|苏相合作区/,walkScore:0,walkEvidence:"unverified",radiusScore:3,brief:"商业非优势，现状待核实",near:"日常商业未确认已开业，暂按0分。",within:"3km生活圈大概率以镇区配套为主，日常商超、餐饮和亲子消费选择相对有限。",judgement:"需要重点确认是否长期依赖开车。",risks:["生活便利可能偏弱","大型商业、教育和医疗资源需要额外确认"]},
+      {test:/.*/,walkScore:0,walkEvidence:"unverified",radiusScore:4,brief:"商业待核实",near:"楼下便利店、生鲜、药店、早餐和快递未确认前按0分。",within:"3km商场、超市、菜场、亲子消费和餐饮密度待补充。",judgement:"不把规划和待兑现商业计入得分。",risks:["商业信息不足","销售口径可能把远距离配套说得过近"]}
     ];
     const commercialOverrides = {
-      "ex-lhqy":{level:"强",levelClass:"strong",walkScore:6,radiusScore:7,brief:"成熟商业强，需看楼栋安静度",near:"周边成熟社区商业密度较高，日常买菜、药店、早餐、快递和餐饮更容易步行解决。",within:"3km内成熟商业、社区商业和陆慕元和生活配套较丰富，日常便利性是加分项。",judgement:"很适合自住便利，但靠近商业或主路的楼栋要把夜间噪音、车流和停车作为必查项。",risks:["底商或商业街附近可能有噪音油烟","热门成熟区停车和早晚高峰需要现场感受"]},
-      "ex-rhxy":{level:"强",levelClass:"strong",walkScore:6,radiusScore:6,brief:"成熟生活配套，日常便利",near:"周边成熟社区商业可满足多数日常需求，楼下是否安静要看具体楼栋。",within:"3km生活圈成熟度较高，商超、餐饮和社区配套更适合长期自住。",judgement:"商业不是短板，日常生活便利度较高。",risks:["临街或近底商楼栋要实测噪音、油烟和停车","周末高峰商业周边车流需现场感受"]},
-      "gt-13":{level:"强",levelClass:"strong",walkScore:4,radiusScore:9,brief:"3km商业强，楼下兑现待看",near:"新盘楼下商业需要等交付和入住率，不能提前按成熟商业计算。",within:"高铁新城大商业资源较强，3km内的综合体和邻里商业是加分项。",judgement:"3km商业资源与高铁新城同口径计分；楼下便利仍需按交付时点和具体楼栋核实。",risks:["等待交付期间周边界面变化大","宣传距离不等于舒服的步行体验"]},
-      "gt-14":{level:"强",levelClass:"strong",walkScore:4,radiusScore:9,brief:"3km商业资源强，楼下兑现待看",near:"楼下商业需看具体楼栋与交付后开业情况，临街楼栋要注意噪音。",within:"高铁新城核心商业资源强，3km内周末消费和家庭生活便利度较好。",judgement:"3km商业资源是明显优势，楼下日常便利仍取决于交付后的入住率和开店情况。",risks:["新盘底商兑现时间待确认","商业近的楼栋可能同时带来噪音和停车压力"]}
+      "ex-lhqy":{walkScore:0,walkEvidence:"unverified",radiusScore:7,brief:"成熟商业较强，楼下仍待逐盘确认",near:"周边成熟社区商业密度较高，但未确认具体步行路线前按0分。",within:"3km内成熟商业、社区商业和陆慕元和生活配套较丰富。",judgement:"商业潜力较好，具体楼栋仍需现场核实。",risks:["底商或商业街附近可能有噪音油烟","热门成熟区停车和早晚高峰需要现场感受"]},
+      "ex-rhxy":{walkScore:0,walkEvidence:"unverified",radiusScore:6,brief:"成熟生活配套，楼下待确认",near:"具体楼下商业未确认已开业，暂按0分。",within:"3km生活圈成熟度较高，商超、餐饮和社区配套更适合长期自住。",judgement:"商业不是明显短板，但需落实到真实步行体验。",risks:["临街或近底商楼栋要实测噪音、油烟和停车","周末高峰商业周边车流需现场感受"]},
+      "gt-13":{walkScore:0,walkEvidence:"planned",radiusScore:9,brief:"3km商业强，楼下几乎没有现成商业",near:"根据当前了解，楼下商业基本未兑现；规划、招商和未来底商全部按0分。",within:"高铁新城现有3km大商业资源较强，可覆盖周末消费和家庭生活。",judgement:"商业得分只来自现有3km资源，不提前计算未来楼下商业。",risks:["等待交付期间周边界面变化大","宣传距离不等于舒服的步行体验"]},
+      "gt-14":{walkScore:0,walkEvidence:"unverified",radiusScore:9,brief:"3km商业资源强，楼下未确认",near:"楼下商业未确认已经开业，暂按0分。",within:"高铁新城核心3km商业资源强。",judgement:"只有确认现成可用的步行商业后才会补分。",risks:["新盘底商兑现时间待确认","商业近的楼栋可能同时带来噪音和停车压力"]}
     };
     const getCommercial = r => commercialOverrides[r.id] || commercialProfiles.find(p=>p.test.test(r.area)) || commercialProfiles[commercialProfiles.length - 1];
-    const commercialMarkup = r => {
+    const commercialWalkScore = r => getCommercial(r).walkEvidence === "confirmed" ? getCommercial(r).walkScore : 0;
+    const commercialScore = r => {
       const c = getCommercial(r);
-      return `<span class="commercial-level ${c.levelClass}">${esc(c.level)}</span><div class="commercial-brief">${esc(c.brief)}</div>`;
+      return commercialWalkScore(r) + c.radiusScore;
+    };
+    const commercialRating = r => {
+      const score = commercialScore(r);
+      return score >= 12 ? {level:"强",levelClass:"strong"} : score >= 8 ? {level:"中",levelClass:"medium"} : score >= 5 ? {level:"弱",levelClass:"weak"} : {level:"待核实",levelClass:"verify"};
+    };
+    const walkEvidenceText = r => {
+      const evidence = getCommercial(r).walkEvidence;
+      return evidence === "confirmed" ? "已确认现成可用" : evidence === "planned" ? "规划或待兑现，按0分" : "尚未确认已开业，按0分";
+    };
+    const commercialMarkup = r => {
+      const c = getCommercial(r), rating = commercialRating(r);
+      return `<span class="commercial-level ${rating.levelClass}">${esc(rating.level)}</span><div class="commercial-brief">${esc(c.brief)}</div>`;
     };
     const effectivePrice = r => r.priceMin == null ? null : Math.max(0, r.priceMin - (r.ticket === "可用" ? appConfig.budget.ticketOffset : 0));
     const budgetText = r => {
@@ -746,10 +759,6 @@
       if(min<appConfig.preferences.minArea&&max>=appConfig.preferences.idealAreaMin) return 8;
       if(min>appConfig.preferences.idealAreaMax) return 6;
       return 7;
-    };
-    const commercialScore = r => {
-      const c = getCommercial(r);
-      return c.walkScore + c.radiusScore;
     };
     const productScore = r => /第四代|四代/.test(r.type) ? 3 : /低密|洋房/.test(r.type) ? 2 : /新房|次新|现房/.test(r.type) ? 2 : /二手/.test(r.type) ? 1 : 1;
     const deliveryScore = r => {
@@ -829,7 +838,7 @@
       }
       if (key === "commercial") {
         const c = getCommercial(r);
-        return `商业总分${commercialScore(r)}/${appConfig.scoreWeights.commercial}：楼下及步行商业${c.walkScore}/${appConfig.commercialWeights.walk}，3km商业资源${c.radiusScore}/${appConfig.commercialWeights.radius3km}。${c.brief}。${c.judgement}`;
+        return `商业总分${commercialScore(r)}/${appConfig.scoreWeights.commercial}：楼下及步行商业${commercialWalkScore(r)}/${appConfig.commercialWeights.walk}（${walkEvidenceText(r)}），3km现有商业资源${c.radiusScore}/${appConfig.commercialWeights.radius3km}。规划、招商中、待交付或无法确认已开业的商业一律不计分。${c.brief}。${c.judgement}`;
       }
       if (key === "delivery") {
         if (/现房/.test(r.delivery)) return "现房可直接核验并缩短等待时间，最符合当前偏好。";
@@ -890,7 +899,7 @@
       {key:"fit",label:"系统推荐",placeholder:"全部推荐",options:[["重点",`重点（≥${appConfig.recommendation.focusMin}分）`],["备选",`备选（${appConfig.recommendation.backupMin}–${appConfig.recommendation.focusMin-1}分）`],["不匹配观察",`观察（<${appConfig.recommendation.backupMin}分）`]],matches:(r,v)=>getSystemFit(r)===v},
       {key:"risk",label:"风险提醒",placeholder:"全部风险",options:[["budget","预算风险"],["age","房龄超偏好"],["size","面积风险"],["info","信息待核实"]],matches:(r,v)=>getRiskFlags(r).some(x=>x.code===v)},
       {key:"area",label:"板块",placeholder:"全部板块",options:()=>[...new Set(records.map(r=>r.area))].sort((a,b)=>a.localeCompare(b,"zh")).map(x=>[x,x]),matches:(r,v)=>r.area===v},
-      {key:"commercial",label:"商业成熟度",placeholder:"不限商业",options:[["强","商业强"],["中","商业中等"],["弱","商业偏弱"],["待核实","商业待核实"]],matches:(r,v)=>getCommercial(r).level===v},
+      {key:"commercial",label:"商业成熟度",placeholder:"不限商业",options:[["强","商业强"],["中","商业中等"],["弱","商业偏弱"],["待核实","商业待核实"]],matches:(r,v)=>commercialRating(r).level===v},
       {key:"layout",label:"户型核实",placeholder:"全部户型",options:[["verified","已有户型图评分"],["pending","户型待核实"]],matches:(r,v)=>getLayout(r).verified === (v==="verified")},
       {key:"type",label:"住宅类型",placeholder:"全部类型",options:[["新房","新房"],["次新","次新"],["二手","二手"],["第四代","第四代住宅"],["洋房","洋房"]],matches:(r,v)=>v==="新房" ? r.type.includes("新房")&&!r.type.includes("次新") : r.type.includes(v)},
       {key:"delivery",label:"交付 / 房龄",placeholder:"不限交付",options:[["ready","现房 / 已交付"],["pending","待交付"],["recent","2021年及以后"]],matches:(r,v)=>{
@@ -1100,7 +1109,7 @@
       $("#detailSub").textContent = [r.alias, r.area, `房票${r.ticket}`].filter(Boolean).join(" · ");
       $("#detailFit").textContent = `系统推荐：${getSystemFit(r)} · ${totalScore(r)}分`;
       $("#detailReason").textContent = getReason(r);
-      const c = getCommercial(r);
+      const c = getCommercial(r), commercialLevel = commercialRating(r);
       const details = [["系统推荐",getSystemFit(r)],["综合适配分",`${totalScore(r)}分`],["风险提醒",riskFlagsText(r)],["推广名",r.alias||"—"],["板块",r.area],["产品类型",r.type],["面积线索",r.size],["户型判断",getLayout(r).summary],["参考总价",r.price],["有效预算判断",budgetText(r)],["交付 / 房龄",r.delivery],["房票状态",r.ticket],["品质物业",qualityText(r)]];
       $("#detailGrid").innerHTML = details.map(([k,v])=>`<div class="detail-item"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
       $("#scoreRadar").innerHTML = radarMarkup(r);
@@ -1108,8 +1117,8 @@
       const automaticRisks = getRiskFlags(r).map(x=>`系统提醒：${x.label}`);
       $("#detailRisks").innerHTML = [...automaticRisks,...r.risks].map(x=>`<li>${esc(x)}</li>`).join("");
       $("#commercialDetail").innerHTML = [
-        ["商业成熟度",`${c.level} · ${commercialScore(r)}/${appConfig.scoreWeights.commercial}分`],
-        ["商业得分拆解",`楼下及步行商业 ${c.walkScore}/${appConfig.commercialWeights.walk}分；3km商业资源 ${c.radiusScore}/${appConfig.commercialWeights.radius3km}分`],
+        ["商业成熟度",`${commercialLevel.level} · ${commercialScore(r)}/${appConfig.scoreWeights.commercial}分`],
+        ["商业得分拆解",`楼下及步行商业 ${commercialWalkScore(r)}/${appConfig.commercialWeights.walk}分（${walkEvidenceText(r)}）；3km现有商业资源 ${c.radiusScore}/${appConfig.commercialWeights.radius3km}分`],
         ["楼下 / 步行范围",c.near],
         ["3km生活圈",c.within],
         ["我的判断",c.judgement],
