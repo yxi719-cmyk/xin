@@ -312,10 +312,10 @@
     <section class="hero">
       <p class="eyebrow">XIANGCHENG HOMEBOOK · 个人自住版</p>
       <h1>相城自住选房清单</h1>
-      <p class="hero-copy">围绕苏州北站和高铁新城通勤，优先筛选120㎡以上、三至四房、近五年新房或次新房。房票折算进有效购房成本，地段、预算、户型、商业生活和品质优先。</p>
+      <p class="hero-copy" id="heroCopy">围绕苏州北站和高铁新城通勤，优先筛选120㎡以上、三至四房、近五年新房或次新房。房票折算进有效购房成本，地段、预算、户型、商业生活和品质优先。</p>
       <div class="criteria">
-        <span>优先总价 350万左右</span><span>硬上限 380万</span><span>预留装修与税费</span>
-        <span>面积 120–150㎡</span><span>驾车通勤 ≤30分钟</span><span>偏好新房 / 次新</span><span>南北通透、户型规整加分</span>
+        <span id="comfortableBudgetChip">优先总价 350万左右</span><span id="hardMaxBudgetChip">硬上限 380万</span><span>预留装修与税费</span>
+        <span id="areaPreferenceChip">面积 120–150㎡</span><span>驾车通勤 ≤30分钟</span><span>偏好新房 / 次新</span><span>南北通透、户型规整加分</span>
       </div>
     </section>
 
@@ -347,9 +347,9 @@
     </section>
 
     <div class="legend">
-      <span><i class="dot" style="background:#57a78e"></i>系统重点 ≥85分</span>
-      <span><i class="dot" style="background:#d2a252"></i>系统备选 75–84分</span>
-      <span><i class="dot" style="background:#a9b4af"></i>观察 &lt;75分</span>
+      <span id="focusLegend"><i class="dot" style="background:#57a78e"></i>系统重点 ≥85分</span>
+      <span id="backupLegend"><i class="dot" style="background:#d2a252"></i>系统备选 75–84分</span>
+      <span id="watchLegend"><i class="dot" style="background:#a9b4af"></i>观察 &lt;75分</span>
       <span><i class="dot" style="background:#cc7770"></i>红色小标签为预算、房龄等风险提醒</span>
       <span>点击任意楼盘可记录备注、评分、视频和地图链接</span>
     </div>
@@ -372,9 +372,9 @@
 
     <details class="scoring-note">
       <summary>综合适配分是怎么计算的？</summary>
-      <p>这是按照你的自住需求计算的初筛分，不是楼盘品质排名或投资建议。总分100分：预算与有效购房成本25分、区位与通勤20分、商业生活15分、户型12分、面积匹配10分、交付与房龄8分、品质物业7分、产品形态3分。</p>
-      <p>房票不再单独加分，而是折算进预算压力；当前先按可用房票约改善25万元预算压力估算，等你确认具体补贴额度后再调整。第四代住宅只在产品形态里小幅加分，不覆盖预算、通勤和商业判断。公开价格只用于初筛：超过380万元会逐级扣分并提示核价，但不会直接归零或删除。</p>
-      <p>系统推荐颜色只按最终总分生成：85分及以上为重点，75–84分为备选，低于75分为观察。房龄超过五年、面积低于120㎡这类明确违反核心偏好的项目，会在八个基础维度得分后增加“硬条件修正”，同时显示风险标签；因此风险会真实反映进总分，但不会出现一套分数、一套颜色。预算因为价格来源存在误差，仍采用柔性分档扣分，不做硬性归零。户型只有拿到具体图后才判断南北通透、南向面宽、动静分区、空间规整和交通面积；未核实统一按中性分。</p>
+      <p id="scoreWeightCopy">这是按照你的自住需求计算的初筛分，不是楼盘品质排名或投资建议。</p>
+      <p id="budgetRuleCopy">房票折算进预算压力，公开价格只用于初筛。</p>
+      <p id="recommendationRuleCopy">系统推荐颜色只按最终总分生成。</p>
       <p>打开“分项分数”后，只在能够量化的字段中显示得分；适配理由、地图和链接不会为了凑数而评分。</p>
     </details>
     <p class="footnote">说明：截图中的项目仅证明它们出现在你提供的人才房票房源表中，不代表目前仍有符合面积、预算的可售房源。公开价格均为初筛线索，最终以具体楼栋、楼层、房号、车位、税费和合同为准。个人备注保存在当前浏览器，换手机或电脑前请先“导出备份”。</p>
@@ -523,14 +523,40 @@
       {id:"ex-jfyy",name:"建发泱誉",alias:"",area:"高铁新城",source:"自主扩展",ticket:"不可用",type:"二手 / 洋房与高层",size:"约134–149㎡",areaMin:134,price:"约134㎡公开挂牌270万",priceMin:270,delivery:"公开信息称2020年建",fit:"不匹配观察",reason:"面积和价格很好，但严格执行房龄不超过五年时可能不符合，可作为性价比参照。",risks:["建成年份可能已超过五年限制","部分楼栋靠近铁路，噪音是重点核查项","挂牌价真实性及装修状况待确认"],sourceUrl:"https://m.anjuke.com/su/sale/S4235885121580034/"},
     ];
 
+    // 常用口径集中在这里维护；以后调整预算、权重或默认展示，无需修改各处计算函数。
+    const appConfig = Object.freeze({
+      budget: {
+        comfortable: 350,
+        hardMax: 380,
+        softCeiling: 420,
+        ticketOffset: 25,
+        scoreBands: [[330,25],[350,23],[380,21],[400,18],[420,14],[450,9],[Infinity,5]]
+      },
+      preferences: {minArea:120, idealAreaMin:130, idealAreaMax:150, maxAgeYears:5, severeAgeYears:8},
+      recommendation: {focusMin:85, backupMin:75},
+      scoreWeights: {price:25, area:20, commercial:15, layout:12, size:10, delivery:8, quality:7, type:3},
+      commercialWeights: {walk:6, radius3km:9},
+      hardAdjustments: {recentAge:8, severeAge:12, size:12},
+      defaults: {columns:["size","price","commercial","layout"], filters:["size","price","fit"]},
+      storage: {
+        personal:"xiangcheng-homebook-v1",
+        columns:"xiangcheng-homebook-columns-v3",
+        scores:"xiangcheng-homebook-show-scores-v1",
+        filterFields:"xiangcheng-homebook-filter-fields-v1",
+        filterValues:"xiangcheng-homebook-filter-values-v1"
+      }
+    });
+    const currentYear = new Date().getFullYear();
+    const preferredMinBuildYear = currentYear - appConfig.preferences.maxAgeYears;
+    const severeAgeCutoff = currentYear - appConfig.preferences.severeAgeYears;
     const priority = {"重点":0,"备选":1,"预算边缘":2,"预算需核价":3,"待核实":4,"不匹配观察":5};
-    const storageKey = "xiangcheng-homebook-v1";
-    const columnsKey = "xiangcheng-homebook-columns-v3";
-    const scoreKey = "xiangcheng-homebook-show-scores-v1";
-    const filtersKey = "xiangcheng-homebook-filter-fields-v1";
-    const filterValuesKey = "xiangcheng-homebook-filter-values-v1";
-    const defaultColumns = ["size","price","commercial","layout"];
-    const defaultFilterKeys = ["size","price","fit"];
+    const storageKey = appConfig.storage.personal;
+    const columnsKey = appConfig.storage.columns;
+    const scoreKey = appConfig.storage.scores;
+    const filtersKey = appConfig.storage.filterFields;
+    const filterValuesKey = appConfig.storage.filterValues;
+    const defaultColumns = appConfig.defaults.columns;
+    const defaultFilterKeys = appConfig.defaults.filters;
     let personal = JSON.parse(localStorage.getItem(storageKey) || "{}");
     let visibleColumns = JSON.parse(localStorage.getItem(columnsKey) || "null") || [...defaultColumns];
     let showScores = JSON.parse(localStorage.getItem(scoreKey) || "false");
@@ -545,16 +571,30 @@
       tbody: $("#tableBody"), thead: $("#tableHead"), cards: $("#cards"), result: $("#resultCopy"), empty: $("#tableEmpty"), dialog: $("#detailDialog")
     };
 
+    function applyConfigText() {
+      const w = appConfig.scoreWeights, c = appConfig.commercialWeights;
+      $("#heroCopy").textContent = `围绕苏州北站和高铁新城通勤，优先筛选${appConfig.preferences.minArea}㎡以上、三至四房、近${appConfig.preferences.maxAgeYears}年新房或次新房。房票折算进有效购房成本，地段、预算、户型、商业生活和品质优先。`;
+      $("#comfortableBudgetChip").textContent = `优先总价 ${appConfig.budget.comfortable}万左右`;
+      $("#hardMaxBudgetChip").textContent = `硬上限 ${appConfig.budget.hardMax}万`;
+      $("#areaPreferenceChip").textContent = `面积 ${appConfig.preferences.minArea}–${appConfig.preferences.idealAreaMax}㎡`;
+      $("#focusLegend").innerHTML = `<i class="dot" style="background:#57a78e"></i>系统重点 ≥${appConfig.recommendation.focusMin}分`;
+      $("#backupLegend").innerHTML = `<i class="dot" style="background:#d2a252"></i>系统备选 ${appConfig.recommendation.backupMin}–${appConfig.recommendation.focusMin-1}分`;
+      $("#watchLegend").innerHTML = `<i class="dot" style="background:#a9b4af"></i>观察 &lt;${appConfig.recommendation.backupMin}分`;
+      $("#scoreWeightCopy").textContent = `这是按照你的自住需求计算的初筛分，不是楼盘品质排名或投资建议。总分100分：预算与有效购房成本${w.price}分、区位与通勤${w.area}分、商业生活${w.commercial}分、户型${w.layout}分、面积匹配${w.size}分、交付与房龄${w.delivery}分、品质物业${w.quality}分、产品形态${w.type}分。商业仍作为一个${w.commercial}分维度，内部统一由“楼下及步行商业${c.walk}分 + 3km商业资源${c.radius3km}分”组成；打开楼盘后可查看具体拆分。`;
+      $("#budgetRuleCopy").textContent = `房票不再单独加分，而是折算进预算压力；当前先按可用房票约改善${appConfig.budget.ticketOffset}万元预算压力估算。第四代住宅只在产品形态里小幅加分。公开价格只用于初筛：超过${appConfig.budget.hardMax}万元会逐级扣分并提示核价，但不会直接归零或删除。`;
+      $("#recommendationRuleCopy").textContent = `系统推荐颜色只按最终总分生成：${appConfig.recommendation.focusMin}分及以上为重点，${appConfig.recommendation.backupMin}–${appConfig.recommendation.focusMin-1}分为备选，低于${appConfig.recommendation.backupMin}分为观察。房龄超过${appConfig.preferences.maxAgeYears}年、面积低于${appConfig.preferences.minArea}㎡会增加硬条件修正并显示风险标签；预算仍采用柔性分档扣分。户型未核实统一按中性分。`;
+    }
+    applyConfigText();
+
     const fitClass = fit => fit === "重点" ? "focus" : fit === "备选" ? "backup" : ["预算边缘","预算需核价"].includes(fit) ? "edge" : "verify";
     const getP = id => personal[id] || {};
-    const getReason = r => effectivePrice(r) != null && effectivePrice(r) > 380
-      ? `按当前房票折算口径后仍高于380万元，但价格来源和口径尚未完全核实，先保留候选并重点询问具体房号、折扣及车位税费；最终总成本仍需控制在380万元内。${r.reason}`
+    const getReason = r => effectivePrice(r) != null && effectivePrice(r) > appConfig.budget.hardMax
+      ? `按当前房票折算口径后仍高于${appConfig.budget.hardMax}万元，但价格来源和口径尚未完全核实，先保留候选并重点询问具体房号、折扣及车位税费；最终总成本仍需控制在${appConfig.budget.hardMax}万元内。${r.reason}`
       : r.reason;
     const save = () => { localStorage.setItem(storageKey, JSON.stringify(personal)); updateStats(); };
     const esc = v => String(v ?? "").replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
     const mapUrl = r => `https://uri.amap.com/search?keyword=${encodeURIComponent("苏州相城区 " + (r.alias || r.name))}`;
     const searchUrl = r => `https://www.baidu.com/s?wd=${encodeURIComponent("苏州 相城区 " + (r.alias || r.name) + " 房价 户型")}`;
-    const ticketBudgetOffset = 25;
     const floorplanPages = {
       "gt-05":"https://suzhou.newhouse.fang.com/loupan/1822204872.htm",
       "gt-11":"https://www.anjuke.com/xinfang/su-lp527108/",
@@ -636,34 +676,34 @@
       return `<span class="commercial-level ${statusClass}">${statusText}</span><div class="layout-brief">${esc(layout.summary)}</div>${imageLink}${pageLink}`;
     };
     const commercialProfiles = [
-      {test:/高铁新城/,level:"强",levelClass:"strong",score:13,brief:"3km商业强，楼下看具体楼栋",near:"楼下便利度差异较大：新盘底商通常要看交付后入住率，成熟组团更容易满足便利店、早餐、药店、快递等日常需求。",within:"重点看高铁吾悦广场、圆融购物中心、大悦春风里、邻里中心等3km生活圈；周末消费、家庭餐饮和亲子活动供给相对强。",judgement:"高铁新城的商业上限高，适合兼顾苏州北站和未来上海通勤；缺点是部分新盘周边仍在兑现，入住前要看实际步行体验。",risks:["新盘楼下商业可能晚于交付成熟","综合体附近楼栋需实测夜间噪音和停车拥堵"]},
-      {test:/陆慕|元和/,level:"强",levelClass:"strong",score:12,brief:"成熟生活区，日常商业方便",near:"成熟社区密度较高，楼下或步行范围内更容易覆盖便利店、生鲜、药店、早餐、小餐饮、快递等高频需求。",within:"3km内可重点核实繁花中心、天虹商场、陆慕老生活区、菜场和邻里型商业；日常便利通常比新城纯新盘更稳。",judgement:"更偏成熟烟火气和即时生活便利，适合自住；但楼下底商太密时，要反向检查油烟、夜宵和停车。",risks:["临街或底商楼栋可能有噪音、油烟","老成熟片区的道路和停车体验需现场感受"]},
-      {test:/中央公园|黄桥/,level:"中",levelClass:"medium",score:9,brief:"商业中等，依赖具体位置",near:"部分社区楼下能满足基本生活，但便利度很吃楼盘位置和入住率。",within:"3km生活圈可能依赖中央公园、活力岛及元和商圈外溢，实际要用地图核实商超、菜场和餐饮密度。",judgement:"商业成熟度处于中等水平，重点核实买菜、早餐、药店和周末餐饮是否能够舒适步行到达。",risks:["商业成熟度不如高铁新城和陆慕元和核心区","早晚高峰通勤和停车需要实测"]},
-      {test:/澄阳/,level:"中",levelClass:"medium",score:8,brief:"生活配套待分楼盘核实",near:"多数项目需要看周边入住率和底商开业情况，楼下商业不宜只听销售口径。",within:"3km内的商业要逐个项目核实，重点看是否需要开车解决买菜、亲子和周末餐饮。",judgement:"区位通勤有研究价值，但商业成熟度要作为现场看房重点。",risks:["新盘周边商业兑现周期不确定","产业和道路界面对居住感受影响较大"]},
-      {test:/太平/,level:"弱",levelClass:"weak",score:7,brief:"镇区商业为主，依赖开车",near:"楼下商业和日常便利度要逐盘核实，不能默认有成熟底商。",within:"3km多以镇区生活商业为主，大型商场和高密度餐饮供给通常弱于高铁新城、陆慕和元和。",judgement:"商业丰富度偏弱，日常生活和周末消费更可能依赖开车解决。",risks:["3km内大商业相对弱","看房时要实测晚间生活便利和回家路况"]},
-      {test:/阳澄湖|望亭|渭塘|黄埭|苏相合作区/,level:"弱",levelClass:"weak",score:6,brief:"偏远或待核实，商业非优势",near:"日常商业便利需要逐盘验证，不能按宣传规划直接加分。",within:"3km生活圈大概率以镇区配套为主，日常商超、餐饮和亲子消费选择相对有限。",judgement:"商业生活便利度偏弱，需要重点确认是否长期依赖开车。",risks:["生活便利可能偏弱","大型商业、教育和医疗资源需要额外确认"]},
-      {test:/.*/,level:"待核实",levelClass:"verify",score:7,brief:"商业待核实",near:"楼下便利店、生鲜、药店、早餐和快递需要现场或地图核实。",within:"3km商场、超市、菜场、亲子消费和餐饮密度待补充。",judgement:"先不因信息不足过度扣分，后续用地图和实地看房修正。",risks:["商业信息不足","销售口径可能把远距离配套说得过近"]}
+      {test:/高铁新城/,level:"强",levelClass:"strong",walkScore:4,radiusScore:9,brief:"3km商业强，楼下看具体楼栋",near:"楼下便利度差异较大：新盘底商通常要看交付后入住率，成熟组团更容易满足便利店、早餐、药店、快递等日常需求。",within:"重点看高铁吾悦广场、圆融购物中心、大悦春风里、邻里中心等3km生活圈；周末消费、家庭餐饮和亲子活动供给相对强。",judgement:"高铁新城的商业上限高，适合兼顾苏州北站和未来上海通勤；缺点是部分新盘周边仍在兑现，入住前要看实际步行体验。",risks:["新盘楼下商业可能晚于交付成熟","综合体附近楼栋需实测夜间噪音和停车拥堵"]},
+      {test:/陆慕|元和/,level:"强",levelClass:"strong",walkScore:6,radiusScore:6,brief:"成熟生活区，日常商业方便",near:"成熟社区密度较高，楼下或步行范围内更容易覆盖便利店、生鲜、药店、早餐、小餐饮、快递等高频需求。",within:"3km内可重点核实繁花中心、天虹商场、陆慕老生活区、菜场和邻里型商业；日常便利通常比新城纯新盘更稳。",judgement:"更偏成熟烟火气和即时生活便利，适合自住；但楼下底商太密时，要反向检查油烟、夜宵和停车。",risks:["临街或底商楼栋可能有噪音、油烟","老成熟片区的道路和停车体验需现场感受"]},
+      {test:/中央公园|黄桥/,level:"中",levelClass:"medium",walkScore:4,radiusScore:5,brief:"商业中等，依赖具体位置",near:"部分社区楼下能满足基本生活，但便利度很吃楼盘位置和入住率。",within:"3km生活圈可能依赖中央公园、活力岛及元和商圈外溢，实际要用地图核实商超、菜场和餐饮密度。",judgement:"商业成熟度处于中等水平，重点核实买菜、早餐、药店和周末餐饮是否能够舒适步行到达。",risks:["商业成熟度不如高铁新城和陆慕元和核心区","早晚高峰通勤和停车需要实测"]},
+      {test:/澄阳/,level:"中",levelClass:"medium",walkScore:3,radiusScore:5,brief:"生活配套待分楼盘核实",near:"多数项目需要看周边入住率和底商开业情况，楼下商业不宜只听销售口径。",within:"3km内的商业要逐个项目核实，重点看是否需要开车解决买菜、亲子和周末餐饮。",judgement:"区位通勤有研究价值，但商业成熟度要作为现场看房重点。",risks:["新盘周边商业兑现周期不确定","产业和道路界面对居住感受影响较大"]},
+      {test:/太平/,level:"弱",levelClass:"weak",walkScore:4,radiusScore:3,brief:"镇区商业为主，依赖开车",near:"楼下商业和日常便利度要逐盘核实，不能默认有成熟底商。",within:"3km多以镇区生活商业为主，大型商场和高密度餐饮供给通常弱于高铁新城、陆慕和元和。",judgement:"商业丰富度偏弱，日常生活和周末消费更可能依赖开车解决。",risks:["3km内大商业相对弱","看房时要实测晚间生活便利和回家路况"]},
+      {test:/阳澄湖|望亭|渭塘|黄埭|苏相合作区/,level:"弱",levelClass:"weak",walkScore:3,radiusScore:3,brief:"偏远或待核实，商业非优势",near:"日常商业便利需要逐盘验证，不能按宣传规划直接加分。",within:"3km生活圈大概率以镇区配套为主，日常商超、餐饮和亲子消费选择相对有限。",judgement:"商业生活便利度偏弱，需要重点确认是否长期依赖开车。",risks:["生活便利可能偏弱","大型商业、教育和医疗资源需要额外确认"]},
+      {test:/.*/,level:"待核实",levelClass:"verify",walkScore:3,radiusScore:4,brief:"商业待核实",near:"楼下便利店、生鲜、药店、早餐和快递需要现场或地图核实。",within:"3km商场、超市、菜场、亲子消费和餐饮密度待补充。",judgement:"先不因信息不足过度扣分，后续用地图和实地看房修正。",risks:["商业信息不足","销售口径可能把远距离配套说得过近"]}
     ];
     const commercialOverrides = {
-      "ex-lhqy":{level:"强",levelClass:"strong",score:13,brief:"成熟商业强，需看楼栋安静度",near:"周边成熟社区商业密度较高，日常买菜、药店、早餐、快递和餐饮更容易步行解决。",within:"3km内成熟商业、社区商业和陆慕元和生活配套较丰富，日常便利性是加分项。",judgement:"很适合自住便利，但靠近商业或主路的楼栋要把夜间噪音、车流和停车作为必查项。",risks:["底商或商业街附近可能有噪音油烟","热门成熟区停车和早晚高峰需要现场感受"]},
-      "ex-rhxy":{level:"强",levelClass:"strong",score:12,brief:"成熟生活配套，日常便利",near:"周边成熟社区商业可满足多数日常需求，楼下是否安静要看具体楼栋。",within:"3km生活圈成熟度较高，商超、餐饮和社区配套更适合长期自住。",judgement:"商业不是短板，日常生活便利度较高。",risks:["临街或近底商楼栋要实测噪音、油烟和停车","周末高峰商业周边车流需现场感受"]},
-      "gt-13":{level:"中",levelClass:"medium",score:10,brief:"大商业近，但兑现和步行感需核实",near:"新盘楼下商业需要等交付和入住率，不能提前按成熟商业计算。",within:"高铁新城大商业资源较强，3km内的综合体和邻里商业是加分项。",judgement:"地段和未来生活圈不错，但交付时间较晚，商业便利要按入住时点重新核价。",risks:["等待交付期间周边界面变化大","宣传距离不等于舒服的步行体验"]},
-      "gt-14":{level:"强",levelClass:"strong",score:13,brief:"3km商业资源强，楼下兑现待看",near:"楼下商业需看具体楼栋与交付后开业情况，临街楼栋要注意噪音。",within:"高铁新城核心商业资源强，3km内周末消费和家庭生活便利度较好。",judgement:"3km商业资源是明显优势，楼下日常便利仍取决于交付后的入住率和开店情况。",risks:["新盘底商兑现时间待确认","商业近的楼栋可能同时带来噪音和停车压力"]}
+      "ex-lhqy":{level:"强",levelClass:"strong",walkScore:6,radiusScore:7,brief:"成熟商业强，需看楼栋安静度",near:"周边成熟社区商业密度较高，日常买菜、药店、早餐、快递和餐饮更容易步行解决。",within:"3km内成熟商业、社区商业和陆慕元和生活配套较丰富，日常便利性是加分项。",judgement:"很适合自住便利，但靠近商业或主路的楼栋要把夜间噪音、车流和停车作为必查项。",risks:["底商或商业街附近可能有噪音油烟","热门成熟区停车和早晚高峰需要现场感受"]},
+      "ex-rhxy":{level:"强",levelClass:"strong",walkScore:6,radiusScore:6,brief:"成熟生活配套，日常便利",near:"周边成熟社区商业可满足多数日常需求，楼下是否安静要看具体楼栋。",within:"3km生活圈成熟度较高，商超、餐饮和社区配套更适合长期自住。",judgement:"商业不是短板，日常生活便利度较高。",risks:["临街或近底商楼栋要实测噪音、油烟和停车","周末高峰商业周边车流需现场感受"]},
+      "gt-13":{level:"强",levelClass:"strong",walkScore:4,radiusScore:9,brief:"3km商业强，楼下兑现待看",near:"新盘楼下商业需要等交付和入住率，不能提前按成熟商业计算。",within:"高铁新城大商业资源较强，3km内的综合体和邻里商业是加分项。",judgement:"3km商业资源与高铁新城同口径计分；楼下便利仍需按交付时点和具体楼栋核实。",risks:["等待交付期间周边界面变化大","宣传距离不等于舒服的步行体验"]},
+      "gt-14":{level:"强",levelClass:"strong",walkScore:4,radiusScore:9,brief:"3km商业资源强，楼下兑现待看",near:"楼下商业需看具体楼栋与交付后开业情况，临街楼栋要注意噪音。",within:"高铁新城核心商业资源强，3km内周末消费和家庭生活便利度较好。",judgement:"3km商业资源是明显优势，楼下日常便利仍取决于交付后的入住率和开店情况。",risks:["新盘底商兑现时间待确认","商业近的楼栋可能同时带来噪音和停车压力"]}
     };
     const getCommercial = r => commercialOverrides[r.id] || commercialProfiles.find(p=>p.test.test(r.area)) || commercialProfiles[commercialProfiles.length - 1];
     const commercialMarkup = r => {
       const c = getCommercial(r);
       return `<span class="commercial-level ${c.levelClass}">${esc(c.level)}</span><div class="commercial-brief">${esc(c.brief)}</div>`;
     };
-    const effectivePrice = r => r.priceMin == null ? null : Math.max(0, r.priceMin - (r.ticket === "可用" ? ticketBudgetOffset : 0));
+    const effectivePrice = r => r.priceMin == null ? null : Math.max(0, r.priceMin - (r.ticket === "可用" ? appConfig.budget.ticketOffset : 0));
     const budgetText = r => {
       if (r.priceMin == null) return "价格待核实，暂不按预算一刀切。";
       const effective = effectivePrice(r);
       const priceBasis = r.priceBasis ? `；${r.priceBasis}` : "";
-      const suffix = r.ticket === "可用" ? `${priceBasis}；房票按约${ticketBudgetOffset}万抵扣压力估算，评分有效价格约${Math.round(effective)}万` : `${priceBasis}；无房票折算，按原价判断`;
-      if (effective <= 380) return `预算基本可研究${suffix}`;
-      if (effective <= 420) return `预算偏紧但保留弹性${suffix}`;
-      return `明显高于380万，需要特价、议价或特别满意才继续${suffix}`;
+      const suffix = r.ticket === "可用" ? `${priceBasis}；房票按约${appConfig.budget.ticketOffset}万抵扣压力估算，评分有效价格约${Math.round(effective)}万` : `${priceBasis}；无房票折算，按原价判断`;
+      if (effective <= appConfig.budget.hardMax) return `预算基本可研究${suffix}`;
+      if (effective <= appConfig.budget.softCeiling) return `预算偏紧但保留弹性${suffix}`;
+      return `明显高于${appConfig.budget.hardMax}万，需要特价、议价或特别满意才继续${suffix}`;
     };
     const priceMarkup = r => `${esc(r.price)}<div class="price-note">${esc(budgetText(r))}</div>`;
     const qualityText = r => {
@@ -697,30 +737,27 @@
     const priceScore = r => {
       const effective = effectivePrice(r);
       if (effective == null) return 12;
-      if (effective <= 330) return 25;
-      if (effective <= 350) return 23;
-      if (effective <= 380) return 21;
-      if (effective <= 400) return 18;
-      if (effective <= 420) return 14;
-      if (effective <= 450) return 9;
-      return 5;
+      return appConfig.budget.scoreBands.find(([max])=>effective<=max)[1];
     };
     const sizeScore = r => {
       const max=sizeMax(r), min=r.areaMin||0;
-      if(max<120) return 2;
-      if(min>=120&&min<=150) return 10;
-      if(min<120&&max>=130) return 8;
-      if(min>150) return 6;
+      if(max<appConfig.preferences.minArea) return 2;
+      if(min>=appConfig.preferences.minArea&&min<=appConfig.preferences.idealAreaMax) return 10;
+      if(min<appConfig.preferences.minArea&&max>=appConfig.preferences.idealAreaMin) return 8;
+      if(min>appConfig.preferences.idealAreaMax) return 6;
       return 7;
     };
-    const commercialScore = r => getCommercial(r).score;
+    const commercialScore = r => {
+      const c = getCommercial(r);
+      return c.walkScore + c.radiusScore;
+    };
     const productScore = r => /第四代|四代/.test(r.type) ? 3 : /低密|洋房/.test(r.type) ? 2 : /新房|次新|现房/.test(r.type) ? 2 : /二手/.test(r.type) ? 1 : 1;
     const deliveryScore = r => {
       const years=(r.delivery.match(/20\d{2}/g)||[]).map(Number), year=years.length?Math.max(...years):null;
       if(/现房/.test(`${r.delivery}${r.type}`)) return 8;
-      if(year&&year>=2021&&year<=2026&&!/待|预计/.test(r.delivery)) return 7;
-      if(/待|预计/.test(r.delivery)) return year&&year<=2027?5:4;
-      if(year&&year<2021) return 3;
+      if(year&&year>=preferredMinBuildYear&&year<=currentYear&&!/待|预计/.test(r.delivery)) return 7;
+      if(/待|预计/.test(r.delivery)) return year&&year<=currentYear+1?5:4;
+      if(year&&year<preferredMinBuildYear) return 3;
       if(/次新/.test(r.type)) return 7;
       return 5;
     };
@@ -731,28 +768,37 @@
       if (/低密|洋房/.test(text)) return 4;
       return 3;
     };
-    const scoreBreakdown = r => ({price:[priceScore(r),25],area:[areaScore(r),20],commercial:[commercialScore(r),15],layout:[getLayout(r).score,12],size:[sizeScore(r),10],delivery:[deliveryScore(r),8],quality:[qualityScore(r),7],type:[productScore(r),3]});
+    const scoreBreakdown = r => ({
+      price:[priceScore(r),appConfig.scoreWeights.price],
+      area:[areaScore(r),appConfig.scoreWeights.area],
+      commercial:[commercialScore(r),appConfig.scoreWeights.commercial],
+      layout:[getLayout(r).score,appConfig.scoreWeights.layout],
+      size:[sizeScore(r),appConfig.scoreWeights.size],
+      delivery:[deliveryScore(r),appConfig.scoreWeights.delivery],
+      quality:[qualityScore(r),appConfig.scoreWeights.quality],
+      type:[productScore(r),appConfig.scoreWeights.type]
+    });
     const baseScore = r => Object.values(scoreBreakdown(r)).reduce((sum,[score])=>sum+score,0);
     const constraintAdjustments = r => {
       const items = [], max = sizeMax(r);
       const years = (r.delivery.match(/20\d{2}/g)||[]).map(Number);
       const completedYear = years.length && !/待|预计/.test(r.delivery) ? Math.max(...years) : null;
-      if (completedYear && completedYear < 2021) {
-        const points = completedYear <= 2018 ? 12 : 8;
-        items.push({code:"age", label:"房龄超偏好", points, basis:`当前线索为${completedYear}年，已超出房龄不超过5年的偏好；在交付/房龄维度扣分之外，再修正-${points}分。`});
+      if (completedYear && completedYear < preferredMinBuildYear) {
+        const points = completedYear <= severeAgeCutoff ? appConfig.hardAdjustments.severeAge : appConfig.hardAdjustments.recentAge;
+        items.push({code:"age", label:"房龄超偏好", points, basis:`当前线索为${completedYear}年，已超出房龄不超过${appConfig.preferences.maxAgeYears}年的偏好；在交付/房龄维度扣分之外，再修正-${points}分。`});
       }
-      if (max > 0 && max < 120) items.push({code:"size", label:"面积不足", points:12, basis:`当前面积线索最大约${max}㎡，未达到120㎡底线，额外修正-12分。`});
+      if (max > 0 && max < appConfig.preferences.minArea) items.push({code:"size", label:"面积不足", points:appConfig.hardAdjustments.size, basis:`当前面积线索最大约${max}㎡，未达到${appConfig.preferences.minArea}㎡底线，额外修正-${appConfig.hardAdjustments.size}分。`});
       return items;
     };
     const totalAdjustment = r => constraintAdjustments(r).reduce((sum,item)=>sum+item.points,0);
     const totalScore = r => Math.max(0, baseScore(r) - totalAdjustment(r));
-    const getSystemFit = r => totalScore(r) >= 85 ? "重点" : totalScore(r) >= 75 ? "备选" : "不匹配观察";
+    const getSystemFit = r => totalScore(r) >= appConfig.recommendation.focusMin ? "重点" : totalScore(r) >= appConfig.recommendation.backupMin ? "备选" : "不匹配观察";
     const getRiskFlags = r => {
       const flags = constraintAdjustments(r).map(item=>({code:item.code,label:item.label,className:""}));
       const effective = effectivePrice(r), max = sizeMax(r);
       if (max === 0) flags.push({code:"info",label:"面积待核实",className:"verify"});
-      if (effective != null && effective > 420) flags.push({code:"budget",label:"明显超预算",className:""});
-      else if (effective != null && effective > 380) flags.push({code:"budget",label:"预算边缘",className:""});
+      if (effective != null && effective > appConfig.budget.softCeiling) flags.push({code:"budget",label:"明显超预算",className:""});
+      else if (effective != null && effective > appConfig.budget.hardMax) flags.push({code:"budget",label:"预算边缘",className:""});
       if (r.priceMin == null) flags.push({code:"info",label:"价格待核实",className:"verify"});
       return flags;
     };
@@ -761,9 +807,9 @@
     const scoreBasis = (r,key) => {
       if (key === "price") {
         if (r.priceMin == null) return "价格信息待核实，暂按中性12分处理，避免因为缺少报价直接淘汰。";
-        const ticketText = r.ticket === "可用" ? `房票暂按${ticketBudgetOffset}万元折算` : "不含房票折算";
+        const ticketText = r.ticket === "可用" ? `房票暂按${appConfig.budget.ticketOffset}万元折算` : "不含房票折算";
         const basisText = r.priceBasis ? `${r.priceBasis}；` : "";
-        return `${basisText}${ticketText}，评分有效购房成本约${Math.round(effectivePrice(r))}万元。380万元以内得分较高，超过后逐档柔性扣分。`;
+        return `${basisText}${ticketText}，评分有效购房成本约${Math.round(effectivePrice(r))}万元。${appConfig.budget.hardMax}万元以内得分较高，超过后逐档柔性扣分。`;
       }
       if (key === "area") {
         if (/高铁新城|陆慕/.test(r.area)) return `${r.area}最符合苏州北站、高铁新城及未来上海方向的通勤需求，因此取得该维度最高分。`;
@@ -783,14 +829,14 @@
       }
       if (key === "commercial") {
         const c = getCommercial(r);
-        return `${c.brief}。${c.judgement}`;
+        return `商业总分${commercialScore(r)}/${appConfig.scoreWeights.commercial}：楼下及步行商业${c.walkScore}/${appConfig.commercialWeights.walk}，3km商业资源${c.radiusScore}/${appConfig.commercialWeights.radius3km}。${c.brief}。${c.judgement}`;
       }
       if (key === "delivery") {
         if (/现房/.test(r.delivery)) return "现房可直接核验并缩短等待时间，最符合当前偏好。";
         if (/次新/.test(r.type)) return `${r.delivery}，房龄和入住时间整体较符合五年内、尽快入住的要求。`;
         if (/待|预计/.test(r.delivery)) return `${r.delivery}，需要等待且存在交付时点不确定性，因此未给满分。`;
         const years = (r.delivery.match(/20\d{2}/g)||[]).map(Number);
-        if (years.some(y=>y<2021)) return `${r.delivery}，房龄可能超过五年偏好，需进一步核实。`;
+        if (years.some(y=>y<preferredMinBuildYear)) return `${r.delivery}，房龄可能超过${appConfig.preferences.maxAgeYears}年偏好，需进一步核实。`;
         return `${r.delivery}，当前信息不足，暂按中性偏保守分处理。`;
       }
       if (key === "quality") return `${qualityText(r)}。这一项占7分，最终仍要通过物业口碑、公共区域、外立面和实际维护情况校正。`;
@@ -840,8 +886,8 @@
     };
     const filterDefs = [
       {key:"size",label:"面积",placeholder:"不限面积",options:[["120","有120㎡以上"],["130","有130㎡以上"],["140","有140㎡以上"],["150","有150㎡以上"]],matches:(r,v)=>sizeMax(r)>=Number(v)},
-      {key:"price",label:"有效预算",placeholder:"不限预算",options:[["300","有效价格≤300万"],["330","有效价格≤330万"],["350","有效价格≤350万"],["380","有效价格≤380万"],["420","有效价格≤420万"]],matches:(r,v)=>(effectivePrice(r)??9999)<=Number(v)},
-      {key:"fit",label:"系统推荐",placeholder:"全部推荐",options:[["重点","重点（≥85分）"],["备选","备选（75–84分）"],["不匹配观察","观察（<75分）"]],matches:(r,v)=>getSystemFit(r)===v},
+      {key:"price",label:"有效预算",placeholder:"不限预算",options:[["300","有效价格≤300万"],["330","有效价格≤330万"],[String(appConfig.budget.comfortable),`有效价格≤${appConfig.budget.comfortable}万`],[String(appConfig.budget.hardMax),`有效价格≤${appConfig.budget.hardMax}万`],[String(appConfig.budget.softCeiling),`有效价格≤${appConfig.budget.softCeiling}万`]],matches:(r,v)=>(effectivePrice(r)??9999)<=Number(v)},
+      {key:"fit",label:"系统推荐",placeholder:"全部推荐",options:[["重点",`重点（≥${appConfig.recommendation.focusMin}分）`],["备选",`备选（${appConfig.recommendation.backupMin}–${appConfig.recommendation.focusMin-1}分）`],["不匹配观察",`观察（<${appConfig.recommendation.backupMin}分）`]],matches:(r,v)=>getSystemFit(r)===v},
       {key:"risk",label:"风险提醒",placeholder:"全部风险",options:[["budget","预算风险"],["age","房龄超偏好"],["size","面积风险"],["info","信息待核实"]],matches:(r,v)=>getRiskFlags(r).some(x=>x.code===v)},
       {key:"area",label:"板块",placeholder:"全部板块",options:()=>[...new Set(records.map(r=>r.area))].sort((a,b)=>a.localeCompare(b,"zh")).map(x=>[x,x]),matches:(r,v)=>r.area===v},
       {key:"commercial",label:"商业成熟度",placeholder:"不限商业",options:[["强","商业强"],["中","商业中等"],["弱","商业偏弱"],["待核实","商业待核实"]],matches:(r,v)=>getCommercial(r).level===v},
@@ -850,7 +896,7 @@
       {key:"delivery",label:"交付 / 房龄",placeholder:"不限交付",options:[["ready","现房 / 已交付"],["pending","待交付"],["recent","2021年及以后"]],matches:(r,v)=>{
         const years=(r.delivery.match(/20\d{2}/g)||[]).map(Number);
         if(v==="pending") return /待|预计/.test(r.delivery);
-        if(v==="recent") return years.some(y=>y>=2021);
+        if(v==="recent") return years.some(y=>y>=preferredMinBuildYear);
         return /现房|次新|二手/.test(r.delivery)||(years.length>0&&!/待|预计/.test(r.delivery));
       }},
       {key:"ticket",label:"房票",placeholder:"全部房票",options:[["可用","可用"],["不可用","不可用"]],matches:(r,v)=>r.ticket===v}
@@ -1062,7 +1108,8 @@
       const automaticRisks = getRiskFlags(r).map(x=>`系统提醒：${x.label}`);
       $("#detailRisks").innerHTML = [...automaticRisks,...r.risks].map(x=>`<li>${esc(x)}</li>`).join("");
       $("#commercialDetail").innerHTML = [
-        ["商业成熟度",`${c.level} · ${commercialScore(r)}/15分`],
+        ["商业成熟度",`${c.level} · ${commercialScore(r)}/${appConfig.scoreWeights.commercial}分`],
+        ["商业得分拆解",`楼下及步行商业 ${c.walkScore}/${appConfig.commercialWeights.walk}分；3km商业资源 ${c.radiusScore}/${appConfig.commercialWeights.radius3km}分`],
         ["楼下 / 步行范围",c.near],
         ["3km生活圈",c.within],
         ["我的判断",c.judgement],
