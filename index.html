@@ -208,6 +208,9 @@
     .commercial-detail-item { padding: 12px 14px; background: #f6f7f5; border-radius: 12px; line-height: 1.65; }
     .commercial-detail-item span { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; }
     .commercial-detail-item b { font-size: 14px; }
+    .commercial-source-list { display: grid; gap: 7px; }
+    .commercial-source-list a { color: var(--green); font-size: 12px; font-weight: 650; text-decoration: none; }
+    .commercial-source-list small { margin-left: 5px; color: var(--muted); font-weight: 500; }
     .score-summary { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; padding: 14px 16px; color: #f8fbf9; background: linear-gradient(135deg, #185b4c, #327562); border-radius: 14px; }
     .score-summary span { font-size: 13px; opacity: .82; }
     .score-summary small { display: block; margin-top: 3px; font-size: 10px; font-weight: 500; }
@@ -523,7 +526,8 @@
       {id:"ex-jfyy",name:"建发泱誉",alias:"",area:"高铁新城",source:"自主扩展",ticket:"不可用",type:"二手 / 洋房与高层",size:"约134–149㎡",areaMin:134,price:"约134㎡公开挂牌270万",priceMin:270,delivery:"公开信息称2020年建",fit:"不匹配观察",reason:"面积和价格很好，但严格执行房龄不超过五年时可能不符合，可作为性价比参照。",risks:["建成年份可能已超过五年限制","部分楼栋靠近铁路，噪音是重点核查项","挂牌价真实性及装修状况待确认"],sourceUrl:"https://m.anjuke.com/su/sale/S4235885121580034/"},
     ];
 
-    // 常用口径集中在这里维护；以后调整预算、权重或默认展示，无需修改各处计算函数。
+    // <build:app-config>
+// 购房偏好与评分口径：以后改预算、权重、推荐线，只改本文件。
     const appConfig = Object.freeze({
       budget: {
         comfortable: 350,
@@ -546,6 +550,7 @@
         filterValues:"xiangcheng-homebook-filter-values-v1"
       }
     });
+    // </build:app-config>
     const currentYear = new Date().getFullYear();
     const preferredMinBuildYear = currentYear - appConfig.preferences.maxAgeYears;
     const severeAgeCutoff = currentYear - appConfig.preferences.severeAgeYears;
@@ -675,39 +680,134 @@
       const pageLink = !floorplanImages[r.id] && floorplanPages[r.id] ? `<a class="link-btn layout-link" href="${floorplanUrl(r)}" target="_blank" rel="noopener" data-external>打开户型页</a>` : "";
       return `<span class="commercial-level ${statusClass}">${statusText}</span><div class="layout-brief">${esc(layout.summary)}</div>${imageLink}${pageLink}`;
     };
-    const commercialProfiles = [
-      {test:/高铁新城/,walkScore:0,walkEvidence:"unverified",radiusScore:9,brief:"3km商业强，楼下现状待核实",near:"楼下便利度差异较大；未确认已经开业并可步行使用前，底商、规划商业和招商口径均按0分。",within:"重点看高铁吾悦广场、圆融购物中心、大悦春风里、邻里中心等3km生活圈；周末消费、家庭餐饮和亲子活动供给相对强。",judgement:"高铁新城的3km商业上限高，但楼下商业必须按实际开业现状单独确认。",risks:["新盘楼下商业可能晚于交付成熟","综合体附近楼栋需实测夜间噪音和停车拥堵"]},
-      {test:/陆慕|元和/,walkScore:0,walkEvidence:"unverified",radiusScore:6,brief:"成熟生活区，但楼下需逐盘确认",near:"板块成熟不等于具体楼盘楼下商业已确认；未拿到明确现状证据前，步行商业暂按0分。",within:"3km内可重点核实繁花中心、天虹商场、陆慕老生活区、菜场和邻里型商业。",judgement:"成熟烟火气是潜在优势，但必须落实到具体小区入口和真实步行路线。",risks:["临街或底商楼栋可能有噪音、油烟","老成熟片区的道路和停车体验需现场感受"]},
-      {test:/中央公园|黄桥/,walkScore:0,walkEvidence:"unverified",radiusScore:5,brief:"商业中等，楼下待核实",near:"部分社区可能有基本生活商业，但未落实到具体楼盘前按0分。",within:"3km生活圈可能依赖中央公园、活力岛及元和商圈外溢，需用地图核实商超、菜场和餐饮密度。",judgement:"商业成熟度中等，重点核实现有而非规划配套。",risks:["商业成熟度不如高铁新城和陆慕元和核心区","早晚高峰通勤和停车需要实测"]},
-      {test:/澄阳/,walkScore:0,walkEvidence:"unverified",radiusScore:5,brief:"生活配套待逐盘核实",near:"楼下商业不按规划和销售口径计分，只有确认已开业才加分。",within:"3km内商业需逐个项目核实，重点看是否需要开车解决买菜、亲子和周末餐饮。",judgement:"商业成熟度要作为现场看房重点。",risks:["新盘周边商业兑现周期不确定","产业和道路界面对居住感受影响较大"]},
-      {test:/太平/,walkScore:0,walkEvidence:"unverified",radiusScore:3,brief:"镇区商业为主，楼下待核实",near:"楼下商业和日常便利度未确认，暂按0分。",within:"3km多以镇区生活商业为主，大型商场和高密度餐饮供给通常较弱。",judgement:"日常生活和周末消费更可能依赖开车解决。",risks:["3km内大商业相对弱","看房时要实测晚间生活便利和回家路况"]},
-      {test:/阳澄湖|望亭|渭塘|黄埭|苏相合作区/,walkScore:0,walkEvidence:"unverified",radiusScore:3,brief:"商业非优势，现状待核实",near:"日常商业未确认已开业，暂按0分。",within:"3km生活圈大概率以镇区配套为主，日常商超、餐饮和亲子消费选择相对有限。",judgement:"需要重点确认是否长期依赖开车。",risks:["生活便利可能偏弱","大型商业、教育和医疗资源需要额外确认"]},
-      {test:/.*/,walkScore:0,walkEvidence:"unverified",radiusScore:4,brief:"商业待核实",near:"楼下便利店、生鲜、药店、早餐和快递未确认前按0分。",within:"3km商场、超市、菜场、亲子消费和餐饮密度待补充。",judgement:"不把规划和待兑现商业计入得分。",risks:["商业信息不足","销售口径可能把远距离配套说得过近"]}
-    ];
-    const commercialOverrides = {
-      "ex-lhqy":{walkScore:0,walkEvidence:"unverified",radiusScore:7,brief:"成熟商业较强，楼下仍待逐盘确认",near:"周边成熟社区商业密度较高，但未确认具体步行路线前按0分。",within:"3km内成熟商业、社区商业和陆慕元和生活配套较丰富。",judgement:"商业潜力较好，具体楼栋仍需现场核实。",risks:["底商或商业街附近可能有噪音油烟","热门成熟区停车和早晚高峰需要现场感受"]},
-      "ex-rhxy":{walkScore:0,walkEvidence:"unverified",radiusScore:6,brief:"成熟生活配套，楼下待确认",near:"具体楼下商业未确认已开业，暂按0分。",within:"3km生活圈成熟度较高，商超、餐饮和社区配套更适合长期自住。",judgement:"商业不是明显短板，但需落实到真实步行体验。",risks:["临街或近底商楼栋要实测噪音、油烟和停车","周末高峰商业周边车流需现场感受"]},
-      "gt-13":{walkScore:0,walkEvidence:"planned",radiusScore:9,brief:"3km商业强，楼下几乎没有现成商业",near:"根据当前了解，楼下商业基本未兑现；规划、招商和未来底商全部按0分。",within:"高铁新城现有3km大商业资源较强，可覆盖周末消费和家庭生活。",judgement:"商业得分只来自现有3km资源，不提前计算未来楼下商业。",risks:["等待交付期间周边界面变化大","宣传距离不等于舒服的步行体验"]},
-      "gt-14":{walkScore:0,walkEvidence:"unverified",radiusScore:9,brief:"3km商业资源强，楼下未确认",near:"楼下商业未确认已经开业，暂按0分。",within:"高铁新城核心3km商业资源强。",judgement:"只有确认现成可用的步行商业后才会补分。",risks:["新盘底商兑现时间待确认","商业近的楼栋可能同时带来噪音和停车压力"]}
+    // <build:commercial-model>
+// 商业事实与计分规则：只记录“已开业/规划/未知”和真实到达方式，分数由规则自动生成。
+    const commercialRules = Object.freeze({
+      walkByAccess: {
+        basement_direct:6,
+        onsite_open:5,
+        walk_5:5,
+        walk_10:4,
+        walk_15:3,
+        daily_convenience:2,
+        drive:0,
+        unknown:0
+      },
+      radiusCoverage: {major_mall:4, grocery_market:2, dining_services:2, choice:1}
+    });
+
+    const commercialSources = {
+      tianjieOpen:{title:"苏州市城管局：相城天街开业保障（2024-09）",url:"https://cgj.suzhou.gov.cn/srsz/qxdt/202409/31359714f0e8426bb61d3b907205a38b.shtml",level:"官方"},
+      tianjieCurrent:{title:"苏州市政府：2026年活动在龙湖苏州相城天街举行",url:"https://www.suzhou.gov.cn/szsrmzf/qxkx/202607/baa3b4d15a0e42459cbe9a8a8cde4f47.shtml",level:"官方"},
+      qiyuanDirect:{title:"苏州地产圈：龙湖启元住宅B1可直达天街",url:"https://fang.2500sz.com/doc/2022/03/25/827033.shtml",level:"项目媒体"},
+      wuyueCurrent:{title:"公开报道：苏州高铁吾悦广场持续营业（2025-01）",url:"https://finance.sina.com.cn/jjxw/2025-01-22/doc-inefvzcy5527035.shtml",level:"公开报道"},
+      chunheDistance:{title:"乐居楼盘页：春和万象至高铁吾悦约900米",url:"https://house.leju.com/su/178057/",level:"房产平台"},
+      jiufengRadius:{title:"房天下：玖峰汇3km内商场信息",url:"https://m.fang.com/xf/suzhou/1822209534.htm",level:"房产平台"},
+      jiufengPlanned:{title:"项目公开资料：约6000㎡社区商业（尚待兑现）",url:"https://m.sohu.com/a/1029672954_122475911/",level:"项目宣传"},
+      xinglanNearby:{title:"项目公开资料：星澜启明周边吾悦、圆融",url:"https://www.sohu.com/a/1016907451_121680073",level:"项目宣传"},
+      meidiRound:{title:"楼盘网：美的云筑邻近已开业圆融广场",url:"https://sh.loupan.com/community/around/8731748.html",level:"房产平台"}
     };
-    const getCommercial = r => commercialOverrides[r.id] || commercialProfiles.find(p=>p.test.test(r.area)) || commercialProfiles[commercialProfiles.length - 1];
-    const commercialWalkScore = r => getCommercial(r).walkEvidence === "confirmed" ? getCommercial(r).walkScore : 0;
-    const commercialScore = r => {
-      const c = getCommercial(r);
-      return commercialWalkScore(r) + c.radiusScore;
+
+    const mallCoverage = ["major_mall","grocery_market","dining_services","choice"];
+    const commercialFacts = {
+      "ex-lhqy":{
+        reviewed:true, verifiedAt:"2026-07-19",
+        walk:[{name:"龙湖苏州相城天街",status:"open",relationship:"confirmed",access:"basement_direct",distance:"住宅地下车库/B1直达",coverage:mallCoverage,sourceKeys:["tianjieOpen","tianjieCurrent","qiyuanDirect"],note:"商场已开业；地下直连同时得到用户现场信息确认。"}],
+        radius3km:[{name:"龙湖苏州相城天街",status:"open",relationship:"confirmed",coverage:mallCoverage,sourceKeys:["tianjieOpen","tianjieCurrent"]}],
+        planned:[],
+        risks:["直连商业便利，但临近商场的楼栋仍要实测夜间噪音、停车和回家车流"]
+      },
+      "gt-05":{
+        reviewed:true, verifiedAt:"2026-07-19",
+        walk:[{name:"苏州高铁吾悦广场",status:"open",relationship:"confirmed",access:"walk_15",distance:"公开资料称直线约900米；实际步行路线待现场复核",coverage:mallCoverage,sourceKeys:["chunheDistance","wuyueCurrent"]}],
+        radius3km:[{name:"苏州高铁吾悦广场",status:"open",relationship:"confirmed",coverage:mallCoverage,sourceKeys:["chunheDistance","wuyueCurrent"]}],
+        planned:[{name:"项目商业街",status:"unknown",note:"公开页面存在未开业描述，不计分",sourceKeys:["chunheDistance"]}],
+        risks:["900米是直线口径，过街、入口位置和真实步行时间需要现场走一次"]
+      },
+      "gt-13":{
+        reviewed:true, verifiedAt:"2026-07-19",
+        walk:[],
+        radius3km:[{name:"苏州高铁吾悦广场等现有商场",status:"open",relationship:"confirmed",coverage:mallCoverage,distance:"房产平台列入3km范围",sourceKeys:["jiufengRadius","wuyueCurrent"]}],
+        planned:[{name:"约6000㎡社区商业",status:"planned",note:"项目宣传中的未来配套，当前按0分",sourceKeys:["jiufengPlanned"]}],
+        confirmedNone:"根据用户现场了解，楼下目前几乎没有现成商业。",
+        risks:["楼下日常便利目前较弱；宣传中的社区商业在实际开业前不计分"]
+      },
+      "gt-14":{
+        reviewed:true, verifiedAt:"2026-07-19",
+        walk:[],
+        radius3km:[{name:"苏州高铁吾悦广场、圆融购物中心",status:"open",relationship:"unverified",coverage:mallCoverage,distance:"项目宣传称位于周边；尚未取得可靠的3km位置关系",sourceKeys:["xinglanNearby","wuyueCurrent"]}],
+        planned:[],
+        confirmedNone:"暂未找到可确认已开业的楼下商业。",
+        risks:["现有大商业在生活圈内，但楼下便利店、生鲜和早餐仍需按具体入口核实"]
+      },
+      "ex-mdyz":{
+        reviewed:true, verifiedAt:"2026-07-19",
+        walk:[{name:"高铁新城圆融购物中心",status:"open",relationship:"unverified",access:"walk_5",distance:"公开小区页描述为邻近；缺少可靠路线或第二来源",coverage:mallCoverage,sourceKeys:["meidiRound"]}],
+        radius3km:[{name:"高铁新城圆融购物中心",status:"open",relationship:"unverified",coverage:mallCoverage,sourceKeys:["meidiRound"]}],
+        planned:[],
+        risks:["邻近商场的判断来自房产平台，后续优先用地图路线或现场步行校准"]
+      }
+    };
+
+    const commercialPending = r => ({
+      reviewed:false,
+      verifiedAt:"",
+      walk:[],
+      radius3km:[],
+      planned:[],
+      confirmedNone:"",
+      risks:[`尚未完成${r.name}的逐盘商业事实核实`]
+    });
+    const getCommercialFacts = r => commercialFacts[r.id] || commercialPending(r);
+    const openCommercialItems = items => (items || []).filter(item=>item.status === "open");
+    const countableCommercialItems = items => openCommercialItems(items).filter(item=>item.relationship === "confirmed");
+    const commercialWalkScore = r => Math.min(appConfig.commercialWeights.walk, countableCommercialItems(getCommercialFacts(r).walk).reduce((best,item)=>Math.max(best,commercialRules.walkByAccess[item.access] || 0),0));
+    const commercialRadiusScore = r => {
+      const coverage = new Set(countableCommercialItems(getCommercialFacts(r).radius3km).flatMap(item=>item.coverage || []));
+      return Math.min(appConfig.commercialWeights.radius3km, Object.entries(commercialRules.radiusCoverage).reduce((sum,[key,points])=>sum+(coverage.has(key)?points:0),0));
+    };
+    const commercialScore = r => commercialWalkScore(r) + commercialRadiusScore(r);
+    const commercialAccessText = access => ({
+      basement_direct:"地下车库/B1直达", onsite_open:"小区内已开业", walk_5:"步行约5分钟", walk_10:"步行约10分钟", walk_15:"步行约15分钟", daily_convenience:"仅基础日常商业", drive:"需要开车", unknown:"到达方式待核实"
+    }[access] || "到达方式待核实");
+    const commercialItemText = item => `${item.name}${item.distance?`（${item.distance}）`:""}`;
+    const commercialSourceList = facts => {
+      const keys = new Set([...(facts.walk||[]),...(facts.radius3km||[]),...(facts.planned||[])].flatMap(item=>item.sourceKeys||[]));
+      return [...keys].map(key=>commercialSources[key]).filter(Boolean);
+    };
+    const getCommercial = r => {
+      const facts = getCommercialFacts(r), walkItems=countableCommercialItems(facts.walk), radiusItems=countableCommercialItems(facts.radius3km);
+      const unverifiedItems = [...openCommercialItems(facts.walk),...openCommercialItems(facts.radius3km)].filter(item=>item.relationship !== "confirmed");
+      const walkScore=commercialWalkScore(r), radiusScore=commercialRadiusScore(r);
+      const near = walkItems.length
+        ? walkItems.map(item=>`${commercialItemText(item)}；${commercialAccessText(item.access)}`).join("；")
+        : facts.confirmedNone || "尚未完成楼下及真实步行路线核实。";
+      const within = radiusItems.length ? radiusItems.map(commercialItemText).join("；") : "3km现有商业事实待补充。";
+      const planned = (facts.planned||[]).length ? facts.planned.map(item=>`${item.name}：${item.note||"规划或待兑现，不计分"}`).join("；") : "无计分中的规划商业。";
+      const unverified = unverifiedItems.length ? [...new Map(unverifiedItems.map(item=>[item.name,commercialItemText(item)])).values()].join("；") + "（位置关系待核，不计分）" : "无。";
+      const brief = facts.reviewed
+        ? `步行${walkScore}/6 + 3km ${radiusScore}/9`
+        : "逐盘商业事实待核实";
+      const judgement = facts.reviewed
+        ? `仅计算已开业且位置关系可确认的资源；当前商业得分${walkScore+radiusScore}/15。`
+        : "当前不使用板块印象代替项目事实，因此商业暂不计分。";
+      return {reviewed:facts.reviewed,verifiedAt:facts.verifiedAt,walkScore,radiusScore,brief,near,within,planned,unverified,hasUnverified:unverifiedItems.length>0,judgement,risks:facts.risks||[],sources:commercialSourceList(facts)};
     };
     const commercialRating = r => {
-      const score = commercialScore(r);
-      return score >= 12 ? {level:"强",levelClass:"strong"} : score >= 8 ? {level:"中",levelClass:"medium"} : score >= 5 ? {level:"弱",levelClass:"weak"} : {level:"待核实",levelClass:"verify"};
+      const c=getCommercial(r), score=commercialScore(r);
+      if (!c.reviewed || (score === 0 && c.hasUnverified)) return {level:"待核实",levelClass:"verify"};
+      return score >= 12 ? {level:"强",levelClass:"strong"} : score >= 8 ? {level:"中",levelClass:"medium"} : {level:"弱",levelClass:"weak"};
     };
     const walkEvidenceText = r => {
-      const evidence = getCommercial(r).walkEvidence;
-      return evidence === "confirmed" ? "已确认现成可用" : evidence === "planned" ? "规划或待兑现，按0分" : "尚未确认已开业，按0分";
+      const c=getCommercial(r);
+      if (!c.reviewed) return "逐盘事实尚未核实，按0分";
+      return c.walkScore > 0 ? "已确认现成可用" : "无已确认的现成步行商业，按0分";
     };
     const commercialMarkup = r => {
-      const c = getCommercial(r), rating = commercialRating(r);
+      const c=getCommercial(r), rating=commercialRating(r);
       return `<span class="commercial-level ${rating.levelClass}">${esc(rating.level)}</span><div class="commercial-brief">${esc(c.brief)}</div>`;
     };
+    // </build:commercial-model>
     const effectivePrice = r => r.priceMin == null ? null : Math.max(0, r.priceMin - (r.ticket === "可用" ? appConfig.budget.ticketOffset : 0));
     const budgetText = r => {
       if (r.priceMin == null) return "价格待核实，暂不按预算一刀切。";
@@ -838,7 +938,7 @@
       }
       if (key === "commercial") {
         const c = getCommercial(r);
-        return `商业总分${commercialScore(r)}/${appConfig.scoreWeights.commercial}：楼下及步行商业${commercialWalkScore(r)}/${appConfig.commercialWeights.walk}（${walkEvidenceText(r)}），3km现有商业资源${c.radiusScore}/${appConfig.commercialWeights.radius3km}。规划、招商中、待交付或无法确认已开业的商业一律不计分。${c.brief}。${c.judgement}`;
+        return `商业总分${commercialScore(r)}/${appConfig.scoreWeights.commercial}：楼下及步行商业${commercialWalkScore(r)}/${appConfig.commercialWeights.walk}（${walkEvidenceText(r)}），3km现有商业资源${c.radiusScore}/${appConfig.commercialWeights.radius3km}。规划、招商中、待交付或无法确认已开业的商业一律不计分。${c.near} ${c.within} ${c.judgement}`;
       }
       if (key === "delivery") {
         if (/现房/.test(r.delivery)) return "现房可直接核验并缩短等待时间，最符合当前偏好。";
@@ -1116,21 +1216,28 @@
       $("#scoreDetail").innerHTML = scoreDetailMarkup(r);
       const automaticRisks = getRiskFlags(r).map(x=>`系统提醒：${x.label}`);
       $("#detailRisks").innerHTML = [...automaticRisks,...r.risks].map(x=>`<li>${esc(x)}</li>`).join("");
+      const commercialSourceMarkup = c.sources.length
+        ? `<div class="commercial-source-list">${c.sources.map(source=>`<a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}<small>${esc(source.level)}</small></a>`).join("")}</div>`
+        : "尚无可引用来源";
       $("#commercialDetail").innerHTML = [
         ["商业成熟度",`${commercialLevel.level} · ${commercialScore(r)}/${appConfig.scoreWeights.commercial}分`],
         ["商业得分拆解",`楼下及步行商业 ${commercialWalkScore(r)}/${appConfig.commercialWeights.walk}分（${walkEvidenceText(r)}）；3km现有商业资源 ${c.radiusScore}/${appConfig.commercialWeights.radius3km}分`],
         ["楼下 / 步行范围",c.near],
         ["3km生活圈",c.within],
+        ["未计分候选信息",c.unverified],
+        ["规划 / 尚未兑现",c.planned],
         ["我的判断",c.judgement],
+        ["核实时间",c.verifiedAt || "尚未逐盘核实"],
         ["商业风险",(c.risks||[]).join("；")]
-      ].map(([k,v])=>`<div class="commercial-detail-item"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+      ].map(([k,v])=>`<div class="commercial-detail-item"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("") + `<div class="commercial-detail-item"><span>商业信息来源</span>${commercialSourceMarkup}</div>`;
       $("#externalActions").innerHTML = `<a href="${floorplanUrl(r)}" target="_blank" rel="noopener">${floorplanImages[r.id] ? "查看实拍户型图" : floorplanPages[r.id] ? "查看户型页" : "搜索户型图"}</a><a href="${mapUrl(r)}" target="_blank" rel="noopener">高德地图</a><a href="${searchUrl(r)}" target="_blank" rel="noopener">搜索最新房源</a>${r.sourceUrl ? `<a href="${r.sourceUrl}" target="_blank" rel="noopener">查看参考来源</a>` : ""}`;
       $("#personalStage").value = p.stage || "";
       $("#personalRating").value = p.rating || "";
       $("#personalNote").value = p.note || "";
       const ticketSourceNote = r.ticket === "可用" ? "该项目在你提供的相城区人才房票房源名单中，页面按“可用房票”处理；具体适用户型、库存和办理条件仍需购房前确认。" : "该项目不在你提供的房票名单中，页面按“不可用房票”处理。";
       const layoutSourceNote = floorplanImages[r.id] ? " 户型判断来自你提供的现场实拍户型册；宣传实用率、赠送面积和手写价格仍需以销售书面口径、合同和实际交付为准。" : getLayout(r).sourceLevel === "online" ? " 户型判断来自公开房产页面初评，已提供原页面入口；具体朝向、边中户和实际尺寸仍需按房号复核。" : "";
-      $("#sourceNote").textContent = ticketSourceNote + layoutSourceNote;
+      const commercialSourceNote = c.reviewed ? ` 商业信息按逐盘事实核实，更新于${c.verifiedAt}；规划或尚未确认开业的商业不计分。` : " 该楼盘尚未完成逐盘商业事实核实，暂不使用板块印象加分。";
+      $("#sourceNote").textContent = ticketSourceNote + layoutSourceNote + commercialSourceNote;
       renderSavedLinks();
       els.dialog.showModal();
     }
